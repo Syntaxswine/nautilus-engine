@@ -8,6 +8,8 @@ Start with the implemented [door/stair behavior](standard-interactions.md) and [
 
 The [shared artwork palette](shared-artwork.md) exposes the same30 exact canonical records and original defaults to humans and authorized agents. Its four metadata APIs and explicit installed-package image locators preserve the separate decoder, resource and Host adoption boundaries.
 
+The optional [Asset workflow studio](projects/asset-workflows.md), reached from **Asset library → Asset workflows**, federates the existing public catalogues and opens the genuine native-height prop or held-equipment route. Its [usage card](../packages/asset-authoring/usage-card.json) and headless `./authoring` commands also cover local method drafts and contribution proposals for spatial or non-spatial work. Existing library placement remains available directly.
+
 ## Minimum handoff card
 
 | Field | What the next person needs |

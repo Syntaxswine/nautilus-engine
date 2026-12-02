@@ -47,6 +47,8 @@ jobs:
           f8d907c689044df51e99065779838f7b43581b49
           f04dbc07f2dc60e10ef0e61cc5d49c90918690ec
           04fbfe07cce457fde5be2faf0fac6ddb453ae031
+          364cc8bd90d6eb96bd71e69491311fef3cb4886b
+          11ae7ad85c80213cc4412cb91093d7e6898f7c4f
           700bc3e93de495400bb74a6b3b7618b1426fb1f3
           796c1e73644a30a3061d2f38b3bcccab49519453
           654f648e8936376358cf57e5733db0a2dad3b760
@@ -170,6 +172,8 @@ jobs:
           f8d907c689044df51e99065779838f7b43581b49
           f04dbc07f2dc60e10ef0e61cc5d49c90918690ec
           04fbfe07cce457fde5be2faf0fac6ddb453ae031
+          364cc8bd90d6eb96bd71e69491311fef3cb4886b
+          11ae7ad85c80213cc4412cb91093d7e6898f7c4f
           700bc3e93de495400bb74a6b3b7618b1426fb1f3
           796c1e73644a30a3061d2f38b3bcccab49519453
           654f648e8936376358cf57e5733db0a2dad3b760
@@ -373,6 +377,8 @@ jobs:
           f8d907c689044df51e99065779838f7b43581b49
           f04dbc07f2dc60e10ef0e61cc5d49c90918690ec
           04fbfe07cce457fde5be2faf0fac6ddb453ae031
+          364cc8bd90d6eb96bd71e69491311fef3cb4886b
+          11ae7ad85c80213cc4412cb91093d7e6898f7c4f
           700bc3e93de495400bb74a6b3b7618b1426fb1f3
           796c1e73644a30a3061d2f38b3bcccab49519453
           654f648e8936376358cf57e5733db0a2dad3b760
@@ -469,6 +475,8 @@ jobs:
           f8d907c689044df51e99065779838f7b43581b49
           f04dbc07f2dc60e10ef0e61cc5d49c90918690ec
           04fbfe07cce457fde5be2faf0fac6ddb453ae031
+          364cc8bd90d6eb96bd71e69491311fef3cb4886b
+          11ae7ad85c80213cc4412cb91093d7e6898f7c4f
           700bc3e93de495400bb74a6b3b7618b1426fb1f3
           796c1e73644a30a3061d2f38b3bcccab49519453
           654f648e8936376358cf57e5733db0a2dad3b760
@@ -568,6 +576,8 @@ jobs:
           f8d907c689044df51e99065779838f7b43581b49
           f04dbc07f2dc60e10ef0e61cc5d49c90918690ec
           04fbfe07cce457fde5be2faf0fac6ddb453ae031
+          364cc8bd90d6eb96bd71e69491311fef3cb4886b
+          11ae7ad85c80213cc4412cb91093d7e6898f7c4f
           700bc3e93de495400bb74a6b3b7618b1426fb1f3
           796c1e73644a30a3061d2f38b3bcccab49519453
           654f648e8936376358cf57e5733db0a2dad3b760
@@ -664,6 +674,8 @@ jobs:
           f8d907c689044df51e99065779838f7b43581b49
           f04dbc07f2dc60e10ef0e61cc5d49c90918690ec
           04fbfe07cce457fde5be2faf0fac6ddb453ae031
+          364cc8bd90d6eb96bd71e69491311fef3cb4886b
+          11ae7ad85c80213cc4412cb91093d7e6898f7c4f
           700bc3e93de495400bb74a6b3b7618b1426fb1f3
           796c1e73644a30a3061d2f38b3bcccab49519453
           654f648e8936376358cf57e5733db0a2dad3b760
@@ -736,4 +748,26 @@ jobs:
         with:
           name: shared-artwork-package-evidence
           path: artifacts/shared-artwork-package/
+          if-no-files-found: ignore
+
+  asset-authoring:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: node tools/asset-authoring-content.mjs --check
+      - run: node --test tests/asset-authoring.test.mjs tests/asset-authoring-registration.test.mjs tests/art-authoring-references.test.mjs
+      - name: Prepare public declaration compiler
+        run: npm install --prefix "$RUNNER_TEMP/authoring-types" --no-save --package-lock=false --ignore-scripts --no-audit --no-fund typescript@5.9.3
+      - run: node tools/test-asset-authoring-package.mjs --typescript "$RUNNER_TEMP/authoring-types/node_modules/typescript/lib/tsc.js" --no-browser
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: asset-authoring-package-proof
+          path: artifacts/asset-workflow-installed/package-proof.json
           if-no-files-found: ignore

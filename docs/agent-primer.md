@@ -199,6 +199,20 @@ The attached export is the actual editor output. Its bench is on **Floor 10**, I
 
 The manual editor workflow, headless state/history checks, native WebGL cleanup probe and installed-consumer proof establish their respective boundaries. This worked example covers visual asset authoring and reuse; the guide declares its supported edits and host responsibilities.
 
+## Shipped asset and method workflows
+
+The newer optional **Asset library → Asset workflows** entry at `apps/asset-studio/` federates public asset and method lookup. Choose reuse/adapt/create, inspect native constraints, preview the actual supported candidate, run applicable checks, then save/export/reopen. The prop route retains the genuine native-height world editor; the held-equipment route authors a visual configuration on the actual native goat. Existing library use remains direct.
+
+![Actual studio bench and native-player reference](examples/agent-primer/asset-workflows.png)
+
+The native player is 1.649517536 m tall at scale 1. The seated study remains **partial**: 42 indexed garment samples intersect the seat. The UI/report/export preserve that warning; no sitting-clearance, collider, support or new animation-role claim is made. Equipment has its own hand/grip/bounds checks and no seating checklist or attack authority.
+
+Use the [worked authoring guide](projects/asset-workflows.md), [usage card](../packages/asset-authoring/usage-card.json) and [actual complete project export](../examples/asset-authoring/bench.project.json). Public `./authoring` and the JSONL CLI use the same services as the shipped UI. Their optional wrapper retains complete surrounding world and exact content/template/check/body/reference fingerprints; provider measurements are unavailable in a renderer-free host.
+
+Established Coder, Artist, former Editor and Architect methods have fixed public examples, steps, pitfalls, checks/evidence and limits. Search across roles, draft or revise a concise method, validate and export/reopen it, then contribute a local proposal through the normal repository process. Non-spatial methods omit asset fields; notes never execute commands or publish themselves. Old versions/source references remain; unrelated engine commits do not expire useful knowledge.
+
+This optional version-one authoring successor is supplied with this guide's current commit/archive. The earlier technical snapshot above remains the reference for inherited systems; deliberate consumer adoption still chooses an exact reviewed pin.
+
 # Connect behavior through the project host
 
 Selecting a visual part, a rule function and a live playable service are distinct operations. A module's documented host bindings determine how they connect. Direct imports suit a small component; the optional runtime composition layer can help validate a declared provider graph.

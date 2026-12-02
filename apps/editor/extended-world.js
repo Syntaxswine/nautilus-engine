@@ -12,10 +12,10 @@ export const EXTENDED_WORLD_STORAGE_KEY='nautilus-engine:extended-world-editor:1
 const round=value=>Number(value.toFixed(6));
 const errorText=error=>error.diagnostics?.[0]?.message||error.message||'The operation was rejected.';
 
-export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld,initialSelectedId=null,storage,benchTextureLoader,benchRendererFactory}={}) {
-  const owner=root.ownerDocument,events=new AbortController(),viewport=createBenchViewport(THREE,{textureLoader:benchTextureLoader,createRenderer:benchRendererFactory});
+export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld,initialSelectedId=null,storage,benchTextureLoader,benchRendererFactory,benchReferenceFactory=null,onDocumentChange=()=>{}}={}) {
+  const owner=root.ownerDocument,events=new AbortController(),viewport=createBenchViewport(THREE,{textureLoader:benchTextureLoader,createRenderer:benchRendererFactory,referenceFactory:benchReferenceFactory});
   const document=createExtendedWorldDocument(initialWorld,{presentation:viewport.presentation});
-  let navigation,floorView,unsubscribe,benchTools=null,selectedSurfaceId=null,previewToken=null,previewId=null,previewKind=null,disposed=false,loadTicket=0,lastFloorId=null,savedJSON=null;
+  let navigation,floorView,unsubscribe,benchTools=null,selectedSurfaceId=null,previewToken=null,previewId=null,previewKind=null,disposed=false,loadTicket=0,lastFloorId=null,savedJSON=null,authoringTargetFloor=null,authoringSeenRevision=0;
   let store=storage;
   if(store===undefined)try{store=owner.defaultView.localStorage;}catch{store=null;}
   root.innerHTML=`
@@ -91,6 +91,7 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
     q('save-state').textContent=document.export()===savedJSON?'Saved in this browser':'World has not been saved here';
     q('save').disabled=!store;q('restore').disabled=!store;
     benchTools?.render();viewport.focus(previewKind==='content'?previewId:benchTools?.selectedId,currentFloor());
+    try{onDocumentChange();}catch(error){status('World/history retained; authoring observer reported: '+errorText(error));}
   }
   const prepareNavigation=(world,selectedId)=>createFloorNavigation({floors:world.floors,selectedId,
     cancelPreview:()=>{cancelPreview('Floor changed; uncommitted preview cancelled.');}});
@@ -227,7 +228,9 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
   listen(owner.defaultView,'resize',()=>viewport.draw());
   const floors=document.snapshot().floors,selected=initialSelectedId??floors[0].id;
   installNavigation(prepareNavigation(document.snapshot(),selected));
+  const authoringDocument=Object.freeze({get revision(){return document.revision;},get history(){return document.history;},get previewState(){return document.previewState;},get presentationErrors(){return document.presentationErrors;},snapshot:()=>document.snapshot(),export:()=>document.export(),preview:command=>document.preview(command),commitPreview:token=>document.commitPreview(token),cancelPreview:()=>document.cancelPreview(),undo:()=>document.undo(),redo:()=>document.redo(),replace:world=>open(world,{selectedId:authoringTargetFloor||world.floors[0].id})});
   return Object.freeze({document,get navigation(){return navigation;},open,openAsync,save,restore,restoreAsync,export:()=>document.export(),bench:{snapshot:()=>benchTools.snapshot()},
+    authoring:{documentPort:authoringDocument,turnReference:()=>viewport.turnReference(),async prepare(world){await benchTools.prepareFor(world);if(viewport.snapshot().phase==='ready')q('bench-status').textContent='Actual native reference prepared. Preview/apply retains the complete world.';},cancelPreparation:()=>viewport.cancel(),focus(id,floorId){authoringTargetFloor=floorId||currentFloor().id;if(navigation.state.floors.some(f=>f.id===authoringTargetFloor)&&navigation.state.selectedId!==authoringTargetFloor)navigation.select(authoringTargetFloor);viewport.focus(id,currentFloor());},select:id=>benchTools.select(id),measure:(project,context)=>viewport.measure(project,context),get selectedId(){return benchTools.selectedId;},syncPreview({token,id}){previewToken=token;previewKind='content';previewId=id;render();},refresh(){if(!document.previewState){previewToken=null;previewId=null;previewKind=null;}if(authoringSeenRevision!==document.revision){authoringSeenRevision=document.revision;surfaceList();}render();}},
     dispose(){if(disposed)return;disposed=true;loadTicket++;const errors=[];for(const close of [()=>benchTools.dispose(),()=>events.abort(),()=>unsubscribe?.(),()=>floorView?.dispose(),()=>navigation?.dispose(),()=>document.dispose(),()=>viewport.dispose(),()=>view.dispose()])try{close();}catch(error){errors.push(error);}if(errors.length)throw new AggregateError(errors,'Editor retirement drained its owned resources with '+errors.length+' error(s).');}
   });
 }

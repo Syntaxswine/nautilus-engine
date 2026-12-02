@@ -1,0 +1,10 @@
+import type {AuthoringRegistry,AuthoringProject,AuthoringSignal,AssetReference,VersionReference,PreparedAuthoringView,AuthoringObservation,MeshBounds,Triple} from './index.js';
+import type {FantasyEquipmentObject3D} from '../fantasy-equipment-art/three.js';
+export interface AuthoringThree {Object3D:new(...args:never[])=>FantasyEquipmentObject3D;Group:new()=>FantasyEquipmentObject3D;Scene:new()=>FantasyEquipmentObject3D;WebGLRenderer:new(...args:never[])=>{readonly isWebGLRenderer:boolean}}
+export interface MeasuredMesh {bounds:MeshBounds;scale:Triple;vertices:number}
+/** Actual visible native vertices, including current skinning; no metadata substitution. */
+export function measureNativeMesh<Host extends AuthoringThree>(THREE:Host,root:InstanceType<Host['Object3D']>):MeasuredMesh;
+export interface StageOptions<Host extends AuthoringThree> {renderer:InstanceType<Host['WebGLRenderer']>;scene:InstanceType<Host['Scene']>;registry:AuthoringRegistry;onDraw?:()=>void;fetchResource?:typeof fetch;resourceURL?:(url:string)=>string}
+export interface AuthoringEquipmentStage<Root> {prepare(project:AuthoringProject,context?:{signal?:AuthoringSignal;inputKey?:string}):Promise<PreparedAuthoringView&{root:Root;measure():AuthoringObservation}>;measure(project:AuthoringProject,context:{inputKey:string}):AuthoringObservation;readonly displayed:{root:Root}|null;dispose():void}
+export function createEquipmentAuthoringStage<Host extends AuthoringThree>(THREE:Host,options:StageOptions<Host>):AuthoringEquipmentStage<InstanceType<Host['Group']>>;
+export function prepareBenchAuthoringReferences<Host extends AuthoringThree>(THREE:Host,options:StageOptions<Host>&{reference:VersionReference;body:AssetReference;signal?:AuthoringSignal}):Promise<{root:InstanceType<Host['Group']>;poses:string[];updateAnchor(entity:{position:{x:number;y:number;h:number};yawRadians:number}|null):void;measure(project:AuthoringProject,context:{assetRoot:InstanceType<Host['Object3D']>;inputKey:string}):AuthoringObservation;dispose():void}>;
