@@ -1,9 +1,10 @@
 const NS='http://www.w3.org/2000/svg',LIMIT=1600;
 const number=value=>Number(value.toFixed(3));
+import {inspectBenchWorld,isBenchContentId} from '../../packages/bench-assets/index.js';
 
 // Event-driven SVG projections of the actual authored AABBs. This requires no
 // WebGL context, model renderer, animation loop or substitute geometry schema.
-export function createExtendedWorldView({axon,plan,counts},{onSelect=()=>{},onDraw=()=>{}}={}) {
+export function createExtendedWorldView({axon,plan,counts},{onSelect=()=>{},onDraw=()=>{},onSelectContent=()=>{},onPlaceBench=()=>{}}={}) {
   const doc=plan.ownerDocument,events=new AbortController();
   let current=null,gesture=null;
   const node=(name,attributes={},text)=>{
@@ -21,7 +22,9 @@ export function createExtendedWorldView({axon,plan,counts},{onSelect=()=>{},onDr
   plan.addEventListener('pointerdown',event=>{
     if(event.button!==0||!current)return;
     plan.focus({preventScroll:true});
+    if(current.tool==='bench'){const point=position(event);if(point)onPlaceBench({...point,floorId:current.floorId});event.preventDefault();return;}
     if(current.tool!=='box') {
+      const content=event.target.closest('[data-content-id]')?.getAttribute('data-content-id');if(content){onSelectContent(content);return;}
       const id=event.target.closest('[data-surface-id]')?.getAttribute('data-surface-id');if(id)onSelect(id);return;
     }
     const start=position(event);if(!start)return;
@@ -41,7 +44,7 @@ export function createExtendedWorldView({axon,plan,counts},{onSelect=()=>{},onDr
   },{signal:events.signal});
   for(const type of ['pointercancel','lostpointercapture'])plan.addEventListener(type,cancelGesture,{signal:events.signal});
 
-  function render({world,floorId,preview=null,selectedSurfaceId=null,tool='select'}) {
+  function render({world,floorId,preview=null,selectedSurfaceId=null,selectedContentId=null,tool='select'}) {
     if(gesture&&(current?.floorId!==floorId||current?.tool!==tool))cancelGesture();
     current={world,floorId,tool};
     const shown=preview||world,floor=world.floors.find(value=>value.id===floorId),bounds=world.bounds;
@@ -103,7 +106,13 @@ export function createExtendedWorldView({axon,plan,counts},{onSelect=()=>{},onDr
     for(const link of shown.links)for(const endpoint of [link.from,link.to])if(endpoint.floorId===floorId) {
       plan.append(node('circle',{cx:endpoint.position.x,cy:endpoint.position.y,r:.22,fill:'#e6cb84',stroke:'#233c33','stroke-width':.05}));
     }
-    for(const entity of shown.entities.filter(record=>record.floorId===floorId)) {
+    const originalEntities=new Map(world.entities.map(entity=>[entity.id,entity]));
+    for(const placement of inspectBenchWorld(shown).benches){
+      const entity=placement.entity,{min:a,max:b}=placement.bounds,active=entity.floorId===floorId,changed=!!preview&&JSON.stringify(originalEntities.get(entity.id))!==JSON.stringify(entity),fill=changed?'#edc573':'#a98b5f';
+      const points=[[a.x,a.y,a.h],[b.x,a.y,a.h],[b.x,b.y,a.h],[a.x,b.y,a.h]].map(p=>project(...p));const outline=polygon(points,{fill:'none',stroke:fill,'stroke-width':1.4,'stroke-dasharray':'3 2',opacity:active?1:.3});outline.append(node('title',{},entity.id+' · bench footprint · visual only'));axon.append(outline);
+      if(active){const rect=node('rect',{x:a.x,y:a.y,width:b.x-a.x,height:b.y-a.y,fill,opacity:.85,stroke:entity.id===selectedContentId?'#fff1b4':'#6c5538','stroke-width':entity.id===selectedContentId ? .12 : .05,'data-content-id':entity.id,...(changed?{'stroke-dasharray':'.12 .08'}:{})});rect.append(node('title',{},entity.id+' · '+placement.asset.finish+' · visual only; no collider'));plan.append(rect);}
+    }
+    for(const entity of shown.entities.filter(record=>record.floorId===floorId&&!(record.kind==='content'&&isBenchContentId(record.content.id)))) {
       const marker=node('circle',{cx:entity.position.x,cy:entity.position.y,r:.26,fill:'#6bc8d0',stroke:'#132e30','stroke-width':.07});
       marker.append(node('title',{},entity.id+' · supported '+entity.kind+' anchor'));plan.append(marker);
     }

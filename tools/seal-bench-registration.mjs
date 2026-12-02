@@ -1,0 +1,15 @@
+// Deliberate sealing step after task code is finished; never rewrites old ledgers.
+import fs from'node:fs';import{execFileSync}from'node:child_process';import{createHash}from'node:crypto';import{distribution,moduleClosure,root}from'./distribution.mjs';import{BENCH_BASE,BENCH_BASE_TREE,BENCH_REGISTRATION}from'./bench-registration.mjs';
+const git=(...args)=>execFileSync('git',['-C',root,...args],{windowsHide:true,maxBuffer:16*1024*1024}),sha=b=>createHash('sha256').update(b).digest('hex');
+if(git('rev-parse',BENCH_BASE+'^{tree}').toString().trim()!==BENCH_BASE_TREE)throw Error('Reviewed base tree changed.');
+const paths=[...new Set((git('diff','--name-only',BENCH_BASE).toString()+'\n'+git('ls-files','--others','--exclude-standard').toString()).split(/\r?\n/).filter(Boolean))].sort();
+const baseFiles=new Set(git('ls-tree','-r','--name-only',BENCH_BASE).toString().split(/\r?\n/));
+const excluded=new Set([BENCH_REGISTRATION,'tools/bench-registration.mjs']);
+const files=paths.filter(p=>!excluded.has(p)).map(p=>{const b=fs.readFileSync(root+'/'+p),r={path:p,bytes:b.length,sha256:sha(b)};if(baseFiles.has(p))r.beforeSha256=sha(git('show',BENCH_BASE+':'+p));return r;});
+const protectedPaths=git('ls-tree','-r','--name-only',BENCH_BASE,'packages/world-core','packages/parts-core','schemas/world-v1.schema.json','examples/native-fifteen-story.world.json','upstream.json','vendor/farmyard-door-visuals/251bf8094b5f9ebe44208443084c1a6d6658512a/sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png').toString().trim().split(/\r?\n/).filter(Boolean);
+const protectedFiles=protectedPaths.map(p=>({path:p,sha256:sha(git('show',BENCH_BASE+':'+p))}));
+const profiles=Object.fromEntries(['core','renderer','assets','compatibility'].map(p=>{const d=distribution(p);return[p,{exports:d.exports,files:d.files,name:d.name}];}));
+const baselineProfiles=JSON.parse(git('show',BENCH_BASE+':docs/reviews/fantasy-equipment/painted-integration/registration.json')).profiles;
+const closures=Object.fromEntries(['packages/bench-assets/index.js','packages/bench-assets/three.js','apps/editor/extended-world.js'].map(p=>[p,moduleClosure([p])]));
+const m={kind:'nautilus-reusable-bench-registration',version:1,base:BENCH_BASE,baseTree:BENCH_BASE_TREE,files,protectedFiles,profiles,baselineProfiles,closures,scope:'Original 12-part visual-only wooden bench, strict world-v1 content; narrow shipped native-height editor/history and independent public-package reuse. No donor, rules, Parts ABI, collider, sitting, consumer pins or Sites change.'};
+fs.mkdirSync(root+'/docs/reviews/reusable-bench',{recursive:true});const bytes=Buffer.from(JSON.stringify(m,null,2)+'\n');fs.writeFileSync(root+'/'+BENCH_REGISTRATION,bytes);const checker=root+'/tools/bench-registration.mjs';fs.writeFileSync(checker,fs.readFileSync(checker,'utf8').replace(/manifestSHA='[^']*'/,"manifestSHA='"+sha(bytes)+"'"));console.log(JSON.stringify({files:files.length,protectedFiles:protectedFiles.length,sha256:sha(bytes),profiles:Object.fromEntries(Object.entries(profiles).map(([p,d])=>[p,d.files.length]))}));

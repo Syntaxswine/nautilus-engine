@@ -1,0 +1,28 @@
+{
+  "id": "nautilus:wooden-bench",
+  "version": 1,
+  "contentVersion": "1.0.0",
+  "status": "candidate",
+  "entry": "./assets/bench",
+  "renderEntry": "./assets/bench/three",
+  "guide": "docs/reusable-bench.md",
+  "example": "examples/bench-consumer/index.html",
+  "editor": "examples/extended-world.html",
+  "profile": "native-visual-bench-v1",
+  "requires": [
+    "exact content id/version",
+    "host Three",
+    "borrowed painted MeshStandardMaterial"
+  ],
+  "provides": [
+    "native bench metadata/parts",
+    "detached painted models",
+    "world-v1 content inspection"
+  ],
+  "hostDecisions": [
+    "renderer and material loading",
+    "all gameplay/collision/support/sitting policies",
+    "durable document adoption"
+  ],
+  "collisionRole": "visual-only"
+}
