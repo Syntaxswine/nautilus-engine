@@ -8031,5 +8031,557 @@ export const SHARED_ASSETS = [
       "purpose": "authoring"
     },
     "note": "Parked vehicle with a whole-metre placement reservation. The host owns driving and interactions."
+  },
+  {
+    "id": "nautilus:wooden-bench:honey",
+    "family": "nautilus:wooden-bench",
+    "version": "1.0.0",
+    "name": "Wooden bench · Honey wood",
+    "category": "Props",
+    "finish": "honey",
+    "profile": "native-visual-bench-v1",
+    "dimensions": {
+      "width": 1,
+      "depth": 0.5,
+      "height": 0.88,
+      "metresPerUnit": 1
+    },
+    "frame": {
+      "coordinates": "x/y horizontal; h up; Three (x,h,y)",
+      "origin": "ground-centre",
+      "front": "negative-y",
+      "yaw": "world x/y radians; quarter turns only"
+    },
+    "bounds": {
+      "min": {
+        "x": -0.5,
+        "y": -0.25,
+        "h": 0
+      },
+      "max": {
+        "x": 0.5,
+        "y": 0.25,
+        "h": 0.88
+      }
+    },
+    "parts": [
+      {
+        "id": "seat-front",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": -0.25,
+            "h": 0.43
+          },
+          "max": {
+            "x": 0.5,
+            "y": -0.1,
+            "h": 0.48
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 0
+      },
+      {
+        "id": "seat-middle",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": -0.085,
+            "h": 0.43
+          },
+          "max": {
+            "x": 0.5,
+            "y": 0.065,
+            "h": 0.48
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 1
+      },
+      {
+        "id": "seat-back",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": 0.08,
+            "h": 0.43
+          },
+          "max": {
+            "x": 0.5,
+            "y": 0.23,
+            "h": 0.48
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 2
+      },
+      {
+        "id": "leg-front-left",
+        "bounds": {
+          "min": {
+            "x": -0.44,
+            "y": -0.2,
+            "h": 0
+          },
+          "max": {
+            "x": -0.38,
+            "y": -0.14,
+            "h": 0.43
+          }
+        },
+        "grainAxis": "h",
+        "paintColumn": 1
+      },
+      {
+        "id": "leg-front-right",
+        "bounds": {
+          "min": {
+            "x": 0.38,
+            "y": -0.2,
+            "h": 0
+          },
+          "max": {
+            "x": 0.44,
+            "y": -0.14,
+            "h": 0.43
+          }
+        },
+        "grainAxis": "h",
+        "paintColumn": 2
+      },
+      {
+        "id": "leg-back-left",
+        "bounds": {
+          "min": {
+            "x": -0.44,
+            "y": 0.16,
+            "h": 0
+          },
+          "max": {
+            "x": -0.38,
+            "y": 0.22,
+            "h": 0.88
+          }
+        },
+        "grainAxis": "h",
+        "paintColumn": 0
+      },
+      {
+        "id": "leg-back-right",
+        "bounds": {
+          "min": {
+            "x": 0.38,
+            "y": 0.16,
+            "h": 0
+          },
+          "max": {
+            "x": 0.44,
+            "y": 0.22,
+            "h": 0.88
+          }
+        },
+        "grainAxis": "h",
+        "paintColumn": 3
+      },
+      {
+        "id": "back-lower",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": 0.21,
+            "h": 0.58
+          },
+          "max": {
+            "x": 0.5,
+            "y": 0.25,
+            "h": 0.69
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 2
+      },
+      {
+        "id": "back-upper",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": 0.21,
+            "h": 0.73
+          },
+          "max": {
+            "x": 0.5,
+            "y": 0.25,
+            "h": 0.86
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 3
+      },
+      {
+        "id": "rail-left",
+        "bounds": {
+          "min": {
+            "x": -0.43,
+            "y": -0.2,
+            "h": 0.38
+          },
+          "max": {
+            "x": -0.39,
+            "y": 0.22,
+            "h": 0.43
+          }
+        },
+        "grainAxis": "y",
+        "paintColumn": 1
+      },
+      {
+        "id": "rail-right",
+        "bounds": {
+          "min": {
+            "x": 0.39,
+            "y": -0.2,
+            "h": 0.38
+          },
+          "max": {
+            "x": 0.43,
+            "y": 0.22,
+            "h": 0.43
+          }
+        },
+        "grainAxis": "y",
+        "paintColumn": 2
+      },
+      {
+        "id": "rail-front",
+        "bounds": {
+          "min": {
+            "x": -0.4,
+            "y": -0.19,
+            "h": 0.2
+          },
+          "max": {
+            "x": 0.4,
+            "y": -0.15,
+            "h": 0.25
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 0
+      }
+    ],
+    "collision": {
+      "role": "visual-only",
+      "solid": false,
+      "support": false,
+      "sitting": false
+    },
+    "supportedEdits": [
+      "position-x-y",
+      "working-floor",
+      "quarter-turn",
+      "finish"
+    ],
+    "source": {
+      "project": "nautilus",
+      "contentVersion": "1.0.0",
+      "path": "packages/bench-assets/definition.js",
+      "notice": "packages/bench-assets/NOTICE.md",
+      "wood": {
+        "path": "vendor/farmyard-door-visuals/251bf8094b5f9ebe44208443084c1a6d6658512a/sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
+        "repository": "https://github.com/Syntaxswine/farmyard-commando",
+        "commit": "251bf8094b5f9ebe44208443084c1a6d6658512a",
+        "originalPath": "sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
+        "bytes": 2757790,
+        "sha256": "fd84b8b6dffb4974ce19c51d8a8e0dbe7295a2dddcf8c262eaa94e542ed64021"
+      }
+    },
+    "availability": "shared-bench-renderer",
+    "entry": "./assets/bench",
+    "renderEntry": "./assets/bench/three",
+    "factory": "createBenchModel",
+    "usageCard": "packages/bench-assets/usage-card.json",
+    "guide": "docs/reusable-bench.md",
+    "editor": {
+      "entry": "examples/extended-world.html",
+      "name": "Native-height workshop"
+    },
+    "note": "Native visual content. No collider, support or sitting behavior. The separate native-height workshop preserves its exact content placement."
+  },
+  {
+    "id": "nautilus:wooden-bench:walnut",
+    "family": "nautilus:wooden-bench",
+    "version": "1.0.0",
+    "name": "Wooden bench · Walnut wood",
+    "category": "Props",
+    "finish": "walnut",
+    "profile": "native-visual-bench-v1",
+    "dimensions": {
+      "width": 1,
+      "depth": 0.5,
+      "height": 0.88,
+      "metresPerUnit": 1
+    },
+    "frame": {
+      "coordinates": "x/y horizontal; h up; Three (x,h,y)",
+      "origin": "ground-centre",
+      "front": "negative-y",
+      "yaw": "world x/y radians; quarter turns only"
+    },
+    "bounds": {
+      "min": {
+        "x": -0.5,
+        "y": -0.25,
+        "h": 0
+      },
+      "max": {
+        "x": 0.5,
+        "y": 0.25,
+        "h": 0.88
+      }
+    },
+    "parts": [
+      {
+        "id": "seat-front",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": -0.25,
+            "h": 0.43
+          },
+          "max": {
+            "x": 0.5,
+            "y": -0.1,
+            "h": 0.48
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 0
+      },
+      {
+        "id": "seat-middle",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": -0.085,
+            "h": 0.43
+          },
+          "max": {
+            "x": 0.5,
+            "y": 0.065,
+            "h": 0.48
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 1
+      },
+      {
+        "id": "seat-back",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": 0.08,
+            "h": 0.43
+          },
+          "max": {
+            "x": 0.5,
+            "y": 0.23,
+            "h": 0.48
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 2
+      },
+      {
+        "id": "leg-front-left",
+        "bounds": {
+          "min": {
+            "x": -0.44,
+            "y": -0.2,
+            "h": 0
+          },
+          "max": {
+            "x": -0.38,
+            "y": -0.14,
+            "h": 0.43
+          }
+        },
+        "grainAxis": "h",
+        "paintColumn": 1
+      },
+      {
+        "id": "leg-front-right",
+        "bounds": {
+          "min": {
+            "x": 0.38,
+            "y": -0.2,
+            "h": 0
+          },
+          "max": {
+            "x": 0.44,
+            "y": -0.14,
+            "h": 0.43
+          }
+        },
+        "grainAxis": "h",
+        "paintColumn": 2
+      },
+      {
+        "id": "leg-back-left",
+        "bounds": {
+          "min": {
+            "x": -0.44,
+            "y": 0.16,
+            "h": 0
+          },
+          "max": {
+            "x": -0.38,
+            "y": 0.22,
+            "h": 0.88
+          }
+        },
+        "grainAxis": "h",
+        "paintColumn": 0
+      },
+      {
+        "id": "leg-back-right",
+        "bounds": {
+          "min": {
+            "x": 0.38,
+            "y": 0.16,
+            "h": 0
+          },
+          "max": {
+            "x": 0.44,
+            "y": 0.22,
+            "h": 0.88
+          }
+        },
+        "grainAxis": "h",
+        "paintColumn": 3
+      },
+      {
+        "id": "back-lower",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": 0.21,
+            "h": 0.58
+          },
+          "max": {
+            "x": 0.5,
+            "y": 0.25,
+            "h": 0.69
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 2
+      },
+      {
+        "id": "back-upper",
+        "bounds": {
+          "min": {
+            "x": -0.5,
+            "y": 0.21,
+            "h": 0.73
+          },
+          "max": {
+            "x": 0.5,
+            "y": 0.25,
+            "h": 0.86
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 3
+      },
+      {
+        "id": "rail-left",
+        "bounds": {
+          "min": {
+            "x": -0.43,
+            "y": -0.2,
+            "h": 0.38
+          },
+          "max": {
+            "x": -0.39,
+            "y": 0.22,
+            "h": 0.43
+          }
+        },
+        "grainAxis": "y",
+        "paintColumn": 1
+      },
+      {
+        "id": "rail-right",
+        "bounds": {
+          "min": {
+            "x": 0.39,
+            "y": -0.2,
+            "h": 0.38
+          },
+          "max": {
+            "x": 0.43,
+            "y": 0.22,
+            "h": 0.43
+          }
+        },
+        "grainAxis": "y",
+        "paintColumn": 2
+      },
+      {
+        "id": "rail-front",
+        "bounds": {
+          "min": {
+            "x": -0.4,
+            "y": -0.19,
+            "h": 0.2
+          },
+          "max": {
+            "x": 0.4,
+            "y": -0.15,
+            "h": 0.25
+          }
+        },
+        "grainAxis": "x",
+        "paintColumn": 0
+      }
+    ],
+    "collision": {
+      "role": "visual-only",
+      "solid": false,
+      "support": false,
+      "sitting": false
+    },
+    "supportedEdits": [
+      "position-x-y",
+      "working-floor",
+      "quarter-turn",
+      "finish"
+    ],
+    "source": {
+      "project": "nautilus",
+      "contentVersion": "1.0.0",
+      "path": "packages/bench-assets/definition.js",
+      "notice": "packages/bench-assets/NOTICE.md",
+      "wood": {
+        "path": "vendor/farmyard-door-visuals/251bf8094b5f9ebe44208443084c1a6d6658512a/sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
+        "repository": "https://github.com/Syntaxswine/farmyard-commando",
+        "commit": "251bf8094b5f9ebe44208443084c1a6d6658512a",
+        "originalPath": "sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
+        "bytes": 2757790,
+        "sha256": "fd84b8b6dffb4974ce19c51d8a8e0dbe7295a2dddcf8c262eaa94e542ed64021"
+      }
+    },
+    "availability": "shared-bench-renderer",
+    "entry": "./assets/bench",
+    "renderEntry": "./assets/bench/three",
+    "factory": "createBenchModel",
+    "usageCard": "packages/bench-assets/usage-card.json",
+    "guide": "docs/reusable-bench.md",
+    "editor": {
+      "entry": "examples/extended-world.html",
+      "name": "Native-height workshop"
+    },
+    "note": "Native visual content. No collider, support or sitting behavior. The separate native-height workshop preserves its exact content placement."
   }
 ];

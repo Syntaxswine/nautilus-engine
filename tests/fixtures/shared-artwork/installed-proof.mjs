@@ -15,12 +15,15 @@ const previousFetch=globalThis.fetch;let fetchCalls=0;globalThis.fetch=()=>{fetc
 let Assets;try{Assets=await import(expected.specifier);}finally{globalThis.fetch=previousFetch;}assert.equal(fetchCalls,0);assert.equal(typeof globalThis.window,'undefined');assert.equal(typeof globalThis.document,'undefined');
 const records=Assets.listSharedArtwork();assert.equal(token(records),fixture.canonicalRecordsDigest);assert.equal(token(fixture.pins.map(p=>Assets.sharedArtworkDefaults(p))),fixture.defaultGraphicsDigest);assert.equal(token(fixture.pins.map(p=>Assets.sharedArtworkImage(p))),fixture.imageDeliveryDigest);
 const all=Assets.listSharedAssets(),railway=Assets.listSharedAssets({category:'Railway'}),reviewed=fixture.railway;
-const railwayEnd=reviewed.precedingRows+reviewed.ids.length,vehicles=all.slice(railwayEnd);
-assert.equal(all.length,railwayEnd+24);
+const railwayEnd=reviewed.precedingRows+reviewed.ids.length,vehicleEnd=railwayEnd+24,vehicles=all.slice(railwayEnd,vehicleEnd),benches=all.slice(vehicleEnd);
+assert.equal(all.length,vehicleEnd+2);
 assert.equal(token(all.slice(0,reviewed.precedingRows)),reviewed.precedingRowsDigest,'Complete catalogue before Railway');
 assert.deepEqual(all.slice(reviewed.precedingRows,railwayEnd),railway,'Railway retains only its reviewed rows after the preceding catalogue');
 assert.equal(vehicles.length,24);assert.equal(token(vehicles),'a07ef3419bf0533f7fc0c925c210653bb1a0d21862825526bacc4fcbbdda7658','Exactly the approved eight road bodies and three finishes');
 assert.ok(vehicles.every(row=>row.id.startsWith('vehicle:')&&row.source.commit==='5d8962e7764bce3fcfff8f4dfd4883bfec97b0ee'));
+// Exact two accepted bench rows from ba5ec7df; earlier catalogue/vehicle pins stay exact.
+assert.deepEqual(benches.map(row=>row.id),['nautilus:wooden-bench:honey','nautilus:wooden-bench:walnut']);
+assert.equal(token(benches),'1888b2ea51ff279469bf407d1ed19fff850b5e18e1c7fccfddae35e80a28628f','Exactly the accepted native bench finishes, parts, source and visual-only role');
 assert.deepEqual(railway.map(row=>row.id),reviewed.ids);
 assert.equal(token(railway),reviewed.rowsDigest,'Reviewed Railway rows');
 assert.equal(token(all.slice(0,407)),fixture.originalAssetRowsDigest);assert.equal(token(Assets.listSharedAssets({category:'Artwork'})),fixture.discoveryRowsDigest);assert.equal(Assets.listSharedAssets({category:'Buildings'}).length,61);
@@ -32,4 +35,4 @@ assert.equal(imagePaths.size,profile==='core'?0:2);
 for(const file of ['packages/assets/index.d.ts','packages/assets/artwork.d.ts','packages/tile-authoring-core/index.d.ts'])assert.ok(fs.existsSync(path.join(packageRoot,file)));
 if(profile==='renderer'||profile==='assets')assert.equal(fs.existsSync(path.join(packageRoot,'packages/tile-authoring-core/index.js')),false);
 if(profile==='assets'){const {listBuildingAssets,buildingAssetURLs}=await import(plan.name);assert.equal(listBuildingAssets().length,48);assert.ok(fs.statSync(new URL(buildingAssetURLs('bramble-ranch').model)).size>0);}
-console.log(JSON.stringify({status:'pass',profile,package:plan.name,specifier:expected.specifier,physicalFiles:plan.files.length+2,records:30,oldRowsExact:407,preRailwayRowsExact:reviewed.precedingRows,railwayRowsExact:railway.length,railwayKitCommit:reviewed.kitCommit,buildings:61,payloadFiles:files,pngPages:imagePaths.size,pureMetadataFetchCalls:fetchCalls,coreRuntimeRequired:false,privateOrSourceFallback:false,declarations:'physical closure; real compiler is a separate required driver step'}));
+console.log(JSON.stringify({status:'pass',profile,package:plan.name,specifier:expected.specifier,physicalFiles:plan.files.length+2,records:30,oldRowsExact:407,preRailwayRowsExact:reviewed.precedingRows,railwayRowsExact:railway.length,vehicleRowsExact:vehicles.length,benchRowsExact:benches.length,benchRowsDigest:token(benches),railwayKitCommit:reviewed.kitCommit,buildings:61,payloadFiles:files,pngPages:imagePaths.size,pureMetadataFetchCalls:fetchCalls,coreRuntimeRequired:false,privateOrSourceFallback:false,declarations:'physical closure; real compiler is a separate required driver step'}));

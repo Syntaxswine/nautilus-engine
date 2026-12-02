@@ -3,14 +3,19 @@ import {createFloorNavigation} from '../../packages/floor-navigation/index.js';
 import {mountFloorNavigation} from '../../packages/floor-navigation/dom.js';
 import {createExtendedWorldDocument} from './extended-world-document.js';
 import {createExtendedWorldView} from './extended-world-view.js';
+import * as THREE from '../../packages/render-effects/three.js';
+import {inspectBenchWorld} from '../../packages/bench-assets/index.js';
+import {createBenchViewport} from './bench-viewport.js';
+import {installBenchTools} from './bench-tools.js';
 
 export const EXTENDED_WORLD_STORAGE_KEY='nautilus-engine:extended-world-editor:1';
 const round=value=>Number(value.toFixed(6));
 const errorText=error=>error.diagnostics?.[0]?.message||error.message||'The operation was rejected.';
 
-export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld,initialSelectedId=null,storage}={}) {
-  const owner=root.ownerDocument,document=createExtendedWorldDocument(initialWorld),events=new AbortController();
-  let navigation,floorView,unsubscribe,selectedSurfaceId=null,previewToken=null,previewId=null,disposed=false,loadTicket=0,lastFloorId=null,savedJSON=null;
+export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld,initialSelectedId=null,storage,benchTextureLoader,benchRendererFactory}={}) {
+  const owner=root.ownerDocument,events=new AbortController(),viewport=createBenchViewport(THREE,{textureLoader:benchTextureLoader,createRenderer:benchRendererFactory});
+  const document=createExtendedWorldDocument(initialWorld,{presentation:viewport.presentation});
+  let navigation,floorView,unsubscribe,benchTools=null,selectedSurfaceId=null,previewToken=null,previewId=null,previewKind=null,disposed=false,loadTicket=0,lastFloorId=null,savedJSON=null;
   let store=storage;
   if(store===undefined)try{store=owner.defaultView.localStorage;}catch{store=null;}
   root.innerHTML=`
@@ -29,7 +34,7 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
       <p id="ew-view-counts" class="ew-counts"></p>
     </section><aside>
       <section class="ew-panel"><p class="ew-eyebrow">GEOMETRY</p><h2>Edit a box</h2>
-        <label>Plan tool<select id="ew-tool"><option value="select">Select geometry</option><option value="box">Draw a box preview</option></select></label>
+        <label>Plan tool<select id="ew-tool"><option value="select">Select geometry</option><option value="box">Draw a box preview</option><option value="bench">Place selected bench</option></select></label>
         <label>Surface on this floor<select id="ew-surface"></select></label><label>Stable identity<input id="ew-id" readonly></label>
         <form id="ew-measurements"><div class="ew-numbers">
           <label>X from (m)<input id="ew-min-x" type="number" step="any" required></label><label>X to (m)<input id="ew-max-x" type="number" step="any" required></label>
@@ -50,14 +55,14 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
   const q=id=>root.querySelector('#ew-'+id),listen=(element,type,callback)=>element.addEventListener(type,callback,{signal:events.signal});
   const status=(message,error=false)=>{for(const id of ['status','edit-status']){q(id).textContent=message;q(id).dataset.error=String(error);}};
   const fail=error=>status(errorText(error),true);
-  const view=createExtendedWorldView({axon:q('axon'),plan:q('plan'),counts:q('view-counts')},{onSelect:selectSurface,onDraw:drawBox});
+  const view=createExtendedWorldView({axon:q('axon'),plan:q('plan'),counts:q('view-counts')},{onSelect:selectSurface,onDraw:drawBox,onSelectContent:id=>{cancelPreview();benchTools.select(id);selectedSurfaceId=null;surfaceList();render();},onPlaceBench:point=>benchTools.place(point)});
   const currentFloor=()=>navigation.state.floors.find(floor=>floor.id===navigation.state.selectedId);
   function nextId() {
     const world=document.snapshot(),ids=new Set(['floors','surfaces','entities','links'].flatMap(key=>world[key].map(record=>record.id)));
     let index=1;while(ids.has('editor:box:'+index))index++;return 'editor:box:'+index;
   }
   function cancelPreview(message=null) {
-    const existed=document.cancelPreview(),dragged=view.cancelGesture();previewToken=null;previewId=null;
+    benchTools?.invalidate();const existed=document.cancelPreview(),dragged=view.cancelGesture();previewToken=null;previewId=null;previewKind=null;
     q('apply').disabled=true;q('cancel').disabled=true;
     if(message&&(existed||dragged))status(message);return existed||dragged;
   }
@@ -79,12 +84,13 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
   function render() {
     if(disposed)return;
     const world=document.snapshot(),preview=document.previewState;
-    view.render({world,floorId:currentFloor().id,preview:preview?.world,selectedSurfaceId:previewId||selectedSurfaceId,tool:q('tool').value});
+    view.render({world,floorId:currentFloor().id,preview:preview?.world,selectedSurfaceId:previewKind==='surface'?previewId:selectedSurfaceId,selectedContentId:previewKind==='content'?previewId:benchTools?.selectedId,tool:q('tool').value});
     q('title').textContent=world.name;q('working').textContent=currentFloor().id+' · '+currentFloor().elevationM+' m';
     q('undo').disabled=!document.history.undo;q('redo').disabled=!document.history.redo;
     q('history').textContent=document.history.undo+' undo · '+document.history.redo+' redo';
     q('save-state').textContent=document.export()===savedJSON?'Saved in this browser':'World has not been saved here';
     q('save').disabled=!store;q('restore').disabled=!store;
+    benchTools?.render();viewport.focus(previewKind==='content'?previewId:benchTools?.selectedId,currentFloor());
   }
   const prepareNavigation=(world,selectedId)=>createFloorNavigation({floors:world.floors,selectedId,
     cancelPreview:()=>{cancelPreview('Floor changed; uncommitted preview cancelled.');}});
@@ -98,7 +104,7 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
     });
   }
   function selectSurface(id) {
-    cancelPreview();selectedSurfaceId=id;surfaceList();render();status('Selected '+id+'. Adjust its measured bounds, then preview.');
+    cancelPreview();benchTools?.clearSelection();selectedSurfaceId=id;surfaceList();render();status('Selected '+id+'. Adjust its measured bounds, then preview.');
   }
   function commandFromForm() {
     const source=document.queries.recordsForFloor(currentFloor().id).surfaces.find(surface=>surface.id===selectedSurfaceId);
@@ -109,7 +115,7 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
   function previewGeometry() {
     if(!q('measurements').reportValidity())return false;
     const command=commandFromForm(),result=document.preview(command);
-    previewToken=result.ok?result.token:null;previewId=result.ok?command.surface.id:null;
+    previewToken=result.ok?result.token:null;previewId=result.ok?command.surface.id:null;previewKind=result.ok?'surface':null;
     q('apply').disabled=!result.ok;q('cancel').disabled=!result.ok;render();
     if(result.ok)status('Preview only · '+command.surface.id+'. Apply it to change the world.');else fail(result);
     return result;
@@ -124,17 +130,22 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
     previewGeometry();
   }
   function open(input,{selectedId}={}) {
+    let committed=false,reported=[];
     try {
-      const world=openWorld(input),id=selectedId===undefined?world.floors[0].id:selectedId;
+      const world=inspectBenchWorld(input).world,id=selectedId===undefined?world.floors[0].id:selectedId;
       if(typeof id!=='string'||!world.floors.some(floor=>floor.id===id))throw Error('The saved working floor is unavailable. The current world was preserved.');
       // World validation and this host's navigation have distinct contracts.
       // Stage a compatible controller before touching the live document/view.
       const candidate=prepareNavigation(world,id);
-      const result=document.replace(world);if(!result.ok){candidate.dispose();return result;}
-      loadTicket++;previewToken=null;previewId=null;view.cancelGesture();installNavigation(candidate);q('apply').disabled=true;q('cancel').disabled=true;
+      const result=document.replace(world);if(!result.ok){candidate.dispose();return result;}committed=true;reported=result.presentationErrors||[];
+      loadTicket++;previewToken=null;previewId=null;previewKind=null;view.cancelGesture();installNavigation(candidate);benchTools?.opened();q('apply').disabled=true;q('cancel').disabled=true;
       q('legacy-result').textContent='Export world keeps every floor. Legacy formats require a reviewed conversion.';
-      return {ok:true};
-    }catch(error){return {ok:false,code:error.code||'INVALID_IMPORT',message:errorText(error),diagnostics:error.diagnostics||[]};}
+      return {ok:true,...(result.presentationErrors?.length?{presentationErrors:result.presentationErrors}:{})};
+    }catch(error){if(committed)return {ok:true,presentationErrors:[...reported,errorText(error)]};return {ok:false,code:error.code||'INVALID_IMPORT',message:errorText(error),diagnostics:error.diagnostics||[]};}
+  }
+  async function openAsync(input,options={}) {
+    const ticket=++loadTicket,revision=document.revision;cancelPreview();
+    try{const world=inspectBenchWorld(input).world;await benchTools.prepareFor(world);if(disposed||ticket!==loadTicket||revision!==document.revision)return {ok:false,code:'STALE_IMPORT',message:'Import cancelled because the world changed during presentation preparation.'};return open(world,options);}catch(error){return {ok:false,code:error.code||'INVALID_IMPORT',message:errorText(error),diagnostics:error.diagnostics||[]};}
   }
   function save() {
     try {
@@ -154,8 +165,11 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
       if(saved?.kind!=='nautilus-extended-world-editor-save'||saved.version!==1||Object.keys(saved).sort().join(',')!=='kind,selectedFloorId,version,world')throw Error('Unsupported editor save. The current world was preserved.');
       if(typeof saved.selectedFloorId!=='string')throw Error('A saved working floor must name an available floor ID. The current world was preserved.');
       const result=open(saved.world,{selectedId:saved.selectedFloorId});if(!result.ok)throw result;
-      savedJSON=document.export();render();status('Restored the complete saved world and working floor.');return {ok:true};
+      savedJSON=document.export();render();status('Restored the complete saved world and working floor.'+(result.presentationErrors?.length?' Presentation reported: '+result.presentationErrors.join('; '):''));return result;
     }catch(error){fail(error);return {ok:false,message:errorText(error)};}
+  }
+  async function restoreAsync(){
+    try{if(!store)throw Error('Browser storage is unavailable. Import an exported world instead.');const text=store.getItem(EXTENDED_WORLD_STORAGE_KEY);if(!text)throw Error('No extended world has been saved in this browser yet.');if(new TextEncoder().encode(text).length>WORLD_CONTRACT.limits.bytes+512)throw Error('Saved world exceeds the bounded storage budget.');const saved=JSON.parse(text);if(saved?.kind!=='nautilus-extended-world-editor-save'||saved.version!==1||Object.keys(saved).sort().join(',')!=='kind,selectedFloorId,version,world')throw Error('Unsupported editor save. The current world was preserved.');const result=await openAsync(saved.world,{selectedId:saved.selectedFloorId});if(!result.ok)throw result;savedJSON=document.export();render();status('Restored the complete saved world, content and working floor.'+(result.presentationErrors?.length?' Presentation reported: '+result.presentationErrors.join('; '):''));return result;}catch(error){fail(error);return {ok:false,message:errorText(error)};}
   }
   function download() {
     cancelPreview('Uncommitted preview cancelled before export.');render();
@@ -167,19 +181,20 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
   listen(q('measurements'),'input',()=>{cancelPreview('Measurements changed; preview again before applying.');render();});
   listen(q('surface'),'change',()=>{cancelPreview();selectedSurfaceId=q('surface').value||null;fillMeasurements();render();});
   listen(q('tool'),'change',()=>{cancelPreview();render();});
-  listen(q('apply'),'click',()=>{
-    const id=previewId,result=document.commitPreview(previewToken);previewToken=null;previewId=null;
+  function applyPreview(){
+    const id=previewId,kind=previewKind,result=document.commitPreview(previewToken);previewToken=null;previewId=null;previewKind=null;
     q('apply').disabled=true;q('cancel').disabled=true;
-    if(result.ok){selectedSurfaceId=id;surfaceList();if(result.changed)q('query').textContent='World changed; query again.';status(result.changed?'Applied '+id+'. Undo is available.':'The measured bounds were unchanged.');}else fail(result);
+    if(result.ok){if(kind==='content'){benchTools.committed(id);selectedSurfaceId=null;}else selectedSurfaceId=id;surfaceList();if(result.changed)q('query').textContent='World changed; query again.';status((result.changed?'Applied '+id+'. Undo is available.':'The authored values were unchanged.')+(result.presentationErrors?.length?' Committed; presentation cleanup reported '+result.presentationErrors.length+' error(s).':''));}else fail(result);
     render();
-  });
+  }
+  listen(q('apply'),'click',applyPreview);
   listen(q('cancel'),'click',()=>{cancelPreview();render();status('Preview cancelled. The world is unchanged.');});
   listen(q('delete'),'click',()=>{
     cancelPreview();const id=selectedSurfaceId,result=document.apply({type:'remove-surface',id});
     if(result.ok){selectedSurfaceId=null;surfaceList();q('query').textContent='World changed; query again.';status('Removed '+id+'. Undo is available.');}else fail(result);render();
   });
-  for(const action of ['undo','redo'])listen(q(action),'click',()=>{cancelPreview();if(document[action]()){surfaceList();q('query').textContent='World changed; query again.';status(action==='undo'?'Undid the last geometry edit.':'Redid the geometry edit.');}render();});
-  listen(q('save'),'click',save);listen(q('restore'),'click',restore);listen(q('export'),'click',download);
+  for(const action of ['undo','redo'])listen(q(action),'click',()=>{cancelPreview();if(document[action]()){surfaceList();q('query').textContent='World changed; query again.';status((action==='undo'?'Undid the last edit.':'Redid the edit.')+(document.presentationErrors.length?' Committed; presentation cleanup reported errors.':''));}else if(document.lastResult?.ok===false)fail(document.lastResult);render();});
+  listen(q('save'),'click',save);listen(q('restore'),'click',()=>{void restoreAsync();});listen(q('export'),'click',download);
   listen(q('new'),'click',()=>{const result=open(fixture);if(result.ok)status('Loaded the native fifteen-story fixture. The saved world remains available.');else fail(result);});
   listen(q('import'),'click',()=>{q('file').value='';q('file').click();});
   listen(q('file'),'change',async()=>{
@@ -189,7 +204,7 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
       if(file.size>WORLD_CONTRACT.limits.bytes)throw Error('Choose an extended-world JSON file under 8 MB.');
       const text=await file.text();if(disposed||ticket!==loadTicket)return;
       if(revision!==document.revision){status('Import cancelled because the world changed while the file was loading.');return;}
-      const result=open(text);if(result.ok)status('Imported the complete extended world.');else fail(result);
+      const world=inspectBenchWorld(text).world;await benchTools.prepareFor(world);if(disposed||ticket!==loadTicket)return;if(revision!==document.revision){status('Import cancelled because the world changed during content preparation.');return;}const result=open(world);if(result.ok)status('Imported the complete extended world and versioned content.'+(result.presentationErrors?.length?' Presentation reported: '+result.presentationErrors.join('; '):''));else fail(result);
     }catch(error){if(!disposed&&ticket===loadTicket)fail(error);}
   });
   listen(q('support'),'click',()=>{
@@ -205,9 +220,14 @@ export function mountExtendedWorldEditor(root,{initialWorld,fixture=initialWorld
     q('legacy-result').textContent='Export refused. '+floors+' floor positions exceed the ordinary legacy range; surfaces, anchors and links require a semantic conversion. No legacy file was created. The extended world is preserved.';
     status('Legacy export refused; no geometry was truncated.');
   });
+  benchTools=installBenchTools({root,document,viewport,getFloor:currentFloor,signal:events.signal,cancelPreview,
+    previewContent(command){const result=document.preview(command);previewToken=result.ok?result.token:null;previewId=result.ok?command.entity.id:null;previewKind=result.ok?'content':null;q('apply').disabled=!result.ok;q('cancel').disabled=!result.ok;render();if(result.ok)status('Preview only · '+command.entity.id+' · visual-only content.');else fail(result);return result;},
+    applyContent(command){cancelPreview();const result=document.apply(command);if(result.ok)status('Removed the bench instance. Undo is available.');else fail(result);render();return result;},applyPreview,
+    onSelect(){selectedSurfaceId=null;surfaceList();render();},onPlanTool(){cancelPreview();q('tool').value='bench';render();q('plan').scrollIntoView({block:'center'});status('Tap or click the working floor to preview the selected bench.');},onError:fail});
+  listen(owner.defaultView,'resize',()=>viewport.draw());
   const floors=document.snapshot().floors,selected=initialSelectedId??floors[0].id;
   installNavigation(prepareNavigation(document.snapshot(),selected));
-  return Object.freeze({document,get navigation(){return navigation;},open,save,restore,export:()=>document.export(),
-    dispose(){if(disposed)return;disposed=true;loadTicket++;events.abort();unsubscribe?.();floorView?.dispose();navigation?.dispose();document.cancelPreview();view.dispose();}
+  return Object.freeze({document,get navigation(){return navigation;},open,openAsync,save,restore,restoreAsync,export:()=>document.export(),bench:{snapshot:()=>benchTools.snapshot()},
+    dispose(){if(disposed)return;disposed=true;loadTicket++;const errors=[];for(const close of [()=>benchTools.dispose(),()=>events.abort(),()=>unsubscribe?.(),()=>floorView?.dispose(),()=>navigation?.dispose(),()=>document.dispose(),()=>viewport.dispose(),()=>view.dispose()])try{close();}catch(error){errors.push(error);}if(errors.length)throw new AggregateError(errors,'Editor retirement drained its owned resources with '+errors.length+' error(s).');}
   });
 }

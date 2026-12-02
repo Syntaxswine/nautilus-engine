@@ -1,0 +1,6 @@
+// Source-only entry using the exact shipped native-height mount and fixture.
+import fs from 'node:fs';import {fileURLToPath}from'node:url';
+const out=fileURLToPath(new URL('../artifacts/bench-source/',import.meta.url));fs.mkdirSync(out,{recursive:true});
+fs.writeFileSync(out+'index.html','<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><link rel="icon" href="data:,"><title>Nautilus · Native-height workshop · source</title><link rel="stylesheet" href="../../packages/floor-navigation/style.css"><link rel="stylesheet" href="../../examples/extended-world.css"><body><main id="extended-world"><p role="status">Loading…</p></main><script type="module" src="main.js"></script></body></html>\n');
+fs.writeFileSync(out+'main.js','import {mountExtendedWorldEditor} from "../../apps/editor/extended-world.js";const fixture=await fetch("../../examples/native-fifteen-story.world.json").then(r=>r.json());window.nautilusExtendedWorld=mountExtendedWorldEditor(document.querySelector("main"),{initialWorld:fixture,fixture,initialSelectedId:"floor:9"});addEventListener("pagehide",()=>window.nautilusExtendedWorld.dispose(),{once:true});\n');
+console.log(out);

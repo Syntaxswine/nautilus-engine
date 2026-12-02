@@ -8,6 +8,7 @@ import {sharedArtworkDiscoveryRows} from '../packages/assets/artwork.js';
 import {BUILDING_ASSETS, ORIGINAL_BUILDING_SOURCE} from '../packages/prefab-core/registry.js';
 import {ROCK_ITEM, ROCK_PROFILE} from '../packages/items-core/index.js';
 import {GRENADE_COMPONENT,FARMYARD_GRENADE_PROFILE,GRENADE_CONTRACT} from '../packages/grenades-core/profile.js';
+import {benchAssets} from '../packages/bench-assets/index.js';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 export function sharedAssetCatalogueSource() {
   const upstream = JSON.parse(fs.readFileSync(path.join(root, 'upstream.json'), 'utf8'));
@@ -35,6 +36,7 @@ export function sharedAssetCatalogueSource() {
   assets.push(...sharedArtworkDiscoveryRows());
   assets.push(...RAIL_TRACK_ASSETS);
   assets.push(...ROAD_VEHICLE_ASSETS);
+  assets.push(...benchAssets());
   return '// Generated from reviewed registries; no editor or renderer runtime imports.\nexport const SHARED_ASSETS = ' + JSON.stringify(assets, null, 2) + ';\n';
 }
 export function checkSharedAssets() {
