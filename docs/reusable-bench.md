@@ -4,6 +4,8 @@ This small worked example follows discovery → placement/edit → save/export �
 
 The original family is `nautilus:wooden-bench`, with explicit `honey` and `walnut` content IDs, version `1.0.0`. API/profile version 1 and the existing strict world-v1 schema are distinct from engine version `0.10.0`. The usage card is [packages/bench-assets/usage-card.json](../packages/bench-assets/usage-card.json); `benchUsageCard()` exposes the same guide and entries. Installed package provenance supplies the fixed source commit/tree; adopt a reviewed snapshot rather than a moving branch.
 
+The current art revision is `original-painted-bench-v1`, accepted at fixed artist source [f8d907c689044df51e99065779838f7b43581b49](https://github.com/Syntaxswine/nautilus-engine/tree/f8d907c689044df51e99065779838f7b43581b49). The back boards meet the seatward faces of the posts. An original 1024-square atlas supplies distinct honey/walnut palettes and individual board, post, rail and end-grain regions. IDs, content version, native bounds and save/editor contracts stay the same; the enclosing engine commit pins the complete installed integration.
+
 ## Place, edit and reopen
 
 From the reviewed checkout:
@@ -49,6 +51,8 @@ scene.add(candidate.root);
 
 `THREE` is the host's existing namespace. `hostOwnedWoodTexture` is loaded by the host from `benchResourceURLs().wood` or an explicitly supplied host material. That installed-relative PNG is the exact accepted wood resource; the provider creates no loader, renderer, global pool or timer. The [standalone consumer](../examples/bench-consumer/index.html) supplies its own scene, camera, loading, revision and cleanup boundary through public imports.
 
+The `.wood` property now resolves `assets/benches/painted-v1/bench-atlas.png` (1,599,049 bytes, SHA-256 `3571c3cea8126579ba0e079f4aa076f9572355991fbe7244c831c075a876adbe`). Both finish multipliers are white: each finish selects its painted half through private UVs, preserving the host's intentional material colour, texture transforms, sampler and Source. A missing atlas fails preparation; there is no old door-paint fallback. Renderer/assets/compatibility archives include the atlas and its notice; Core carries metadata without an image/renderer dependency. Authoring masters, UV studies and art-review tools/images are source-only, available at the fixed source above.
+
 Generate the proof export through the ordinary editor workflow, then run:
 
 ```sh
@@ -60,6 +64,8 @@ For source comparison, run `node tools/bench-entry.mjs`, then `node tools/bench-
 
 The package tool records a content-addressed compatibility archive and installs it offline into a fresh temporary consumer directory outside the Nautilus checkout. It prints that directory and records the exact archive/source hashes. The independent browser serves only that directory, uses installed public imports/resources and opens the actual exported `bench-editor.world.json`. No sibling checkout, donor runtime or private editor code is available through that server. This bench viewer retains the complete world as data; its close view draws only the selected bench and a metre grid. It is not a general world renderer or a production donor game's adoption.
 
+The editor proof also writes the ordinary honey export `bench-honey.world.json`. The installed proof opens both actual exports through its file control, verifies native buffers/UVs for both finishes against the exact accepted factory inputs, and checks source/built/installed decoded atlas pixels. It exercises repeated replacement/unload and retirement of a held request to the new atlas before closing the context. Existing unchanged authoring/lifecycle evidence is reused through explicit source-input equality.
+
 For a deliberate reuse in another directory, install the retained archive with `npm install --offline --ignore-scripts --no-audit --no-fund /absolute/path/to/compatibility-<hash>.tgz`. The package tool's printed consumer already contains `index.html`, `main.js`, the exported `bench.world.json`, an import map derived from the installed `package.json.exports`, and `node_modules`. Serve that directory as the web root with your ordinary static server, then open `/?world=bench.world.json`. Keep the exported JSON and archive together; no source checkout is required at runtime. The shipped example's template import map is for source/build comparison; use the installed export map in an independent host.
 
 ## Space, ownership and failure behavior
@@ -67,6 +73,8 @@ For a deliberate reuse in another directory, install the retained archive with `
 The bench is 1 m wide, 0.5 m deep and 0.88 m high. World axes are X/Y horizontal and h up; Three uses `(x,h,y)`. The origin is ground-centre and the front is negative local Y. Native scale stays one. Supported edits are X/Y placement on a declared floor, exact quarter-turn yaw and the two declared finishes. Arbitrary scale/yaw, unknown fields, IDs or stale content versions refuse before accepted replacement.
 
 All three seat planks meet both side bearers at their 0.43 m underside. The bearers join the four ground-reaching legs. These are visible construction connections; they add no support or sitting rule. The original twelve part identities and overall dimensions stay fixed.
+
+The back boards occupy native Y 0.15–0.19 m and meet both rear posts at Y 0.19 m. Rear posts extend to Y 0.25 m while retaining seat/bearer contact. Front is negative Y; the posts stay behind the usable board faces. Fixings, grain, worn lips and bevel accents are paint rather than additional surface meshes.
 
 The initial collision role is **visual-only**: no solid collider, supporting top, sitting action or navigation rule is created. Source geometry queries remain those of the surrounding world. The role is fixed by the selected content version and is visible in discovery, UI and independent inspection. Other existing actor/content records remain explicit proxy anchors; the bench close view does not load those models.
 
@@ -76,7 +84,9 @@ Bench-owned native geometries/materials use the existing private engine cleanup 
 
 ## Sources, checks and cleanup
 
-See [source.json](../packages/bench-assets/source.json) and [NOTICE](../packages/bench-assets/NOTICE.md). Geometry/UVs and finish tints are original. The existing Farmyard wood PNG and original notices remain unchanged. Simple boxes preserve the bench's native parts; small grain/knots/seams stay in paint. This is a visual/design choice for a small reusable prop, not physical calibration or an FPS claim.
+See [source.json](../packages/bench-assets/source.json) and [NOTICE](../packages/bench-assets/NOTICE.md). The current geometry/UVs and honey/walnut painting are original Nautilus work. `wood.commit` is intentionally empty for in-tree art: its digest and the enclosing reviewed engine pin supply identity, rather than a fictitious donor commit. The fixed source retains the image-generation master/prompt, deterministic packing recipe and UV study; generation is stochastic, while packing from the saved master is reproducible with the recorded authoring dependencies. The historical Farmyard atlas and original notices stay unchanged for other components and comparison.
+
+This remains twelve boxes / 144 triangles / one private cloned material and one borrowed texture reference per instance. The new atlas has a smaller encoded payload and RGBA8 dimension arithmetic than the historical 1254-square image. The source repository grows by retaining the original master/review evidence, and packages that still need the old paint also carry this additional atlas. These are inventory observations, not driver-memory, physical-calibration or FPS claims. The dedicated brushwork and usable backrest construction are the accepted style/accuracy preference for this tactical prop.
 
 Focused identity, geometry, preview/history/save, unsupported-content, partial-allocation, native observer and pending-callback checks accompany desktop, 390 px touch and source/built/installed rendering evidence. The evidence receipts bind these to a fixed Git tree and installed archive. All four required engine gates run once on the final combined tree. No game pin, Sites publication, new shader/texture service or sitting mechanic is part of this example.
 

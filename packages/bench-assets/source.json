@@ -2,20 +2,108 @@
   "kind": "original-nautilus-bench",
   "version": 1,
   "contentVersion": "1.0.0",
+  "artRevision": "original-painted-bench-v1",
   "recipe": {
     "path": "packages/bench-assets/definition.js",
-    "bytes": 1870,
-    "sha256": "b682dfd31b3676485128030a221dcb007f8a5b39c75c8564e718e472fa47bf56"
+    "bytes": 1928,
+    "sha256": "16488fc3443284cab18ac78cf849049986dd76a44fd3e7364c616a59bcb5ca80"
   },
   "paint": {
+    "path": "assets/benches/painted-v1/bench-atlas.png",
+    "repository": "https://github.com/Syntaxswine/nautilus-engine",
+    "commit": "",
+    "originalPath": "assets/benches/painted-v1/source/bench-master.png",
+    "bytes": 1599049,
+    "sha256": "3571c3cea8126579ba0e079f4aa076f9572355991fbe7244c831c075a876adbe"
+  },
+  "sourceBase": "5062fa1a1341b91bacab0d694854bbe669f9c069",
+  "originalSourceBase": "64820453b151eebf63105df2f6068981fd7b767c",
+  "collisionRole": "visual-only",
+  "notice": "packages/bench-assets/NOTICE.md",
+  "artwork": {
+    "method": "Built-in image_gen imagegen. One generated original master retained byte-for-byte. Stochastic generation is not claimed byte-reproducible; packing from the saved master is deterministic.",
+    "master": {
+      "path": "assets/benches/painted-v1/source/bench-master.png",
+      "width": 1254,
+      "height": 1254,
+      "bytes": 2559686,
+      "sha256": "4bc79f1adca717d992fa9e0d213da11be8c13a8de92a3da367ad0b589046e4bd"
+    },
+    "prompt": {
+      "path": "assets/benches/painted-v1/source/prompt.txt",
+      "bytes": 2904,
+      "sha256": "299d7f76edbc185c56ef30beb942f5970a8b63a14cb426e1c979cd444eea5a4c"
+    },
+    "guide": {
+      "path": "assets/benches/painted-v1/source/uv-guide.svg",
+      "bytes": 7895,
+      "sha256": "e3b314b319e79a2cbe306f94945f332ba0750c0e55f2f31d7de6eaac0eab8fd4"
+    },
+    "guidePreview": {
+      "path": "assets/benches/painted-v1/source/uv-guide.png",
+      "bytes": 73076,
+      "sha256": "e6e768029326f1e81ee6352a0099539089a08e071a99fdec580177ca4181026e"
+    },
+    "packer": {
+      "path": "tools/bench-art/bake.mjs",
+      "bytes": 2213,
+      "sha256": "c9a9f9f6153ce883bf41aa5001b76d2187547734d74a3558472baf94296d7f1c"
+    },
+    "guideSource": {
+      "path": "tools/bench-art/guides.mjs",
+      "bytes": 1888,
+      "sha256": "d5c984d8062a7cffe3b91fc45e075911da7b08eb121c7df8f7eae257cb608471"
+    },
+    "uvSource": {
+      "path": "packages/bench-assets/paint-layout.js",
+      "bytes": 2403,
+      "sha256": "54363c4afc7f8e5374bbe87c6b6caaaaf907cd5d0832b91833a66090cdcbd7f8"
+    },
+    "runtime": {
+      "path": "assets/benches/painted-v1/bench-atlas.png",
+      "width": 1024,
+      "height": 1024,
+      "channels": 3,
+      "bytes": 1599049,
+      "sha256": "3571c3cea8126579ba0e079f4aa076f9572355991fbe7244c831c075a876adbe",
+      "rgba8BaseBytes": 4194304,
+      "rgba8MipChainBytes": 5592404
+    },
+    "styleReferences": [
+      {
+        "path": "docs/reviews/fantasy-equipment/art/painted-v2/round-wood-shield-close.png",
+        "bytes": 468476,
+        "sha256": "44081baa5cb0e211163a3cf3d80b1393be8613bf85d006e2d063bd319b19c851",
+        "reviewedArtCommit": "700bc3e93de495400bb74a6b3b7618b1426fb1f3",
+        "role": "Actual accepted in-engine painted wooden shield"
+      },
+      {
+        "path": "docs/reviews/fantasy-equipment/art/painted-v2/native-armed.png",
+        "bytes": 254732,
+        "sha256": "48d7803bea8a3767909939a162ddc105e6fab36969fa7d81558434d385ac4c93",
+        "reviewedArtCommit": "700bc3e93de495400bb74a6b3b7618b1426fb1f3",
+        "role": "Actual accepted native actors and painted equipment"
+      }
+    ],
+    "constructionReference": {
+      "path": "assets/benches/painted-v1/source/previous-recipe.json",
+      "bytes": 4820,
+      "sha256": "32346491bc82943d1267266fd4a83f67bb77daa1e582a2f8bd2f7ce7dbe61e6c"
+    },
+    "inputImageOrder": [
+      "uv-guide.png (registration)",
+      "round-wood-shield-close.png (style)",
+      "native-armed.png (style)"
+    ]
+  },
+  "originalBorrowedPaint": {
     "path": "vendor/farmyard-door-visuals/251bf8094b5f9ebe44208443084c1a6d6658512a/sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
     "repository": "https://github.com/Syntaxswine/farmyard-commando",
     "commit": "251bf8094b5f9ebe44208443084c1a6d6658512a",
     "originalPath": "sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
     "bytes": 2757790,
-    "sha256": "fd84b8b6dffb4974ce19c51d8a8e0dbe7295a2dddcf8c262eaa94e542ed64021"
+    "sha256": "fd84b8b6dffb4974ce19c51d8a8e0dbe7295a2dddcf8c262eaa94e542ed64021",
+    "status": "Historical comparison only. Original snapshot/notice preserved unchanged; this bench revision does not sample its pixels."
   },
-  "sourceBase": "64820453b151eebf63105df2f6068981fd7b767c",
-  "collisionRole": "visual-only",
-  "notice": "packages/bench-assets/NOTICE.md"
+  "reviewGuide": "docs/reviews/reusable-bench/art-correction/README.md"
 }

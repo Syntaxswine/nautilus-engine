@@ -1,6 +1,7 @@
 // Host-supplied Three and material only. No fetch, timer, renderer or texture owner.
 import {benchContent,inspectBenchWorld,BenchError} from './index.js';
 import {BENCH_PARTS,BENCH_FINISHES,BENCH_WOOD} from './definition.js';
+import {benchPaintUV} from './paint-layout.js';
 import {createOwnedCleanup} from '../native-actors/owned-cleanup.js';
 export function benchResourceURLs(){return {wood:new URL('../../'+BENCH_WOOD.path,import.meta.url).href};}
 // Reuse the accepted engine-owned native lifetime. It isolates each dispose
@@ -8,15 +9,6 @@ export function benchResourceURLs(){return {wood:new URL('../../'+BENCH_WOOD.pat
 // aggregate failures after all resources drain. Borrowed paint never enters it.
 const lifetime=()=>createOwnedCleanup('Bench retirement completed with owned cleanup failures.');
 function optionsData(input,allowed,required=[]){if(!input||Object.getPrototypeOf(input)!==Object.prototype||Reflect.ownKeys(input).some(key=>typeof key!=='string'||!allowed.includes(key)))throw new BenchError('BENCH_MODEL_OPTIONS','/options','Supply only the declared bench presentation options.');const descriptors=Object.getOwnPropertyDescriptors(input);if(required.some(key=>!Object.hasOwn(descriptors,key))||Object.values(descriptors).some(value=>!value.enumerable||!Object.hasOwn(value,'value')))throw new BenchError('BENCH_MODEL_OPTIONS','/options','Supply explicit own option values without accessors.');return Object.fromEntries(Object.entries(descriptors).map(([key,value])=>[key,value.value]));}
-function paintUV(geometry,part){
- const positions=geometry.attributes.position,normals=geometry.attributes.normal,uv=geometry.attributes.uv,axes=['x','h','y'],grain=axes.indexOf(part.grainAxis),lengths=[part.bounds.max.x-part.bounds.min.x,part.bounds.max.h-part.bounds.min.h,part.bounds.max.y-part.bounds.min.y];
- for(let i=0;i<uv.count;i++){
-  const p=[positions.getX(i),positions.getY(i),positions.getZ(i)],normal=[normals.getX(i),normals.getY(i),normals.getZ(i)],face=normal.findIndex(value=>Math.abs(value)>.5);
-  const other=[0,1,2].filter(axis=>axis!==face),along=face===grain?other[1]:grain,cross=other.find(axis=>axis!==along);
-  const u=p[cross]/lengths[cross]+.5,v=p[along]/lengths[along]+.5;
-  uv.setXY(i,part.paintColumn*.25+.02+u*.21,.03+v*.94);
- }uv.needsUpdate=true;
-}
 export function createBenchModel(THREE,options){
  const {content,woodMaterial}=optionsData(options,['content','woodMaterial'],['content','woodMaterial']);
  const asset=benchContent(content);if(!THREE?.Group||!THREE?.BoxGeometry||!THREE?.Mesh)throw new TypeError('Supply the host Three namespace.');
@@ -26,7 +18,7 @@ export function createBenchModel(THREE,options){
   root=new THREE.Group();root.name='bench:'+asset.finish;root.userData={content:{id:asset.id,version:asset.version},collisionRole:'visual-only'};
   const material=owned.own(woodMaterial.clone()),finish=BENCH_FINISHES.find(value=>value.id===asset.finish);material.color.multiply(new THREE.Color(finish.tint));
   const parts={};for(const part of BENCH_PARTS){
-   const {min,max}=part.bounds,geometry=owned.own(new THREE.BoxGeometry(max.x-min.x,max.h-min.h,max.y-min.y));paintUV(geometry,part);
+   const {min,max}=part.bounds,geometry=owned.own(new THREE.BoxGeometry(max.x-min.x,max.h-min.h,max.y-min.y));benchPaintUV(geometry,part,asset.finish);
    const mesh=new THREE.Mesh(geometry,material);mesh.name=part.id;mesh.userData={partId:part.id,collisionRole:'visual-only'};mesh.position.set((min.x+max.x)/2,(min.h+max.h)/2,(min.y+max.y)/2);root.add(mesh);parts[part.id]=mesh;
   }
   owned.defer(()=>root.removeFromParent());

@@ -27,6 +27,7 @@ import {vehicleStaticFiles} from './vehicle-package.mjs';
 import {writeTestGroundEntry} from './test-ground-entry.mjs';
 import {writeFantasyMeleeEntry} from './fantasy-melee-entry.mjs';
 import {sharedArtworkPayloadPaths} from '../packages/assets/artwork.js';
+import {benchStaticFiles} from './bench-package.mjs';
 import './build-building-assets.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..');
 const output = path.join(root, 'dist');
@@ -87,8 +88,8 @@ for(const file of vehicleStaticFiles())write(file,fs.readFileSync(path.join(root
 const sourceGit=args=>execFileSync('git',args,{cwd:root,encoding:'utf8',windowsHide:true}).trim();
 write('package-provenance.json',JSON.stringify({schemaVersion:1,profile:'static-preview',version,source:{kind:'git-worktree',commit:sourceGit(['rev-parse','HEAD']),tree:sourceGit(['rev-parse','HEAD^{tree}']),dirty:!!sourceGit(['status','--porcelain'])},scope:'Static preview source identity; complete installed payload hashes are recorded by packProfile.'},null,2));
 fs.cpSync(path.join(root, 'schemas'), path.join(output, 'schemas'), {recursive: true});
-// Keep reproducible Node-only review tools in source; deploy reports and images.
-fs.cpSync(path.join(root, 'docs'), path.join(output, 'docs'), {recursive: true,filter:source=>!source.endsWith('.mjs')});
+// Keep Node review tools and the bench's source art study outside static runtime.
+fs.cpSync(path.join(root, 'docs'), path.join(output, 'docs'), {recursive: true,filter:source=>!source.endsWith('.mjs')&&!path.relative(root,source).split(path.sep).join('/').startsWith('docs/reviews/reusable-bench/art-correction')});
 fs.cpSync(path.join(root, 'examples'), path.join(output, 'examples'), {recursive: true});
 // Isolated Smart Tile reference host keeps its application-relative closure;
 // this does not mount it in or change the inherited map workshop.
@@ -100,6 +101,7 @@ write(sources.searchHalo.root+'/provenance.json',JSON.stringify(haloManifest,nul
 const renderEffects={sourceCommit:sources.searchHalo.commit,referenceManifest:sources.searchHalo.root+'/provenance.json',examples:fs.readdirSync(path.join(root,'examples'),{recursive:true}).filter(name=>fs.statSync(path.join(root,'examples',name)).isFile()).map(name=>({path:'examples/'+name.replaceAll('\\','/'),sha256:createHash('sha256').update(fs.readFileSync(path.join(root,'examples',name))).digest('hex')})),files:fs.readdirSync(path.join(root,'packages/render-effects')).map(name=>({path:'packages/render-effects/'+name,sha256:createHash('sha256').update(fs.readFileSync(path.join(root,'packages/render-effects',name))).digest('hex')}))};
 fs.cpSync(path.join(root, 'assets/buildings'), path.join(output, 'assets/buildings'), {recursive: true});
 for(const file of sharedArtworkPayloadPaths())write(file,fs.readFileSync(path.join(root,file)));
+for(const file of benchStaticFiles())write(file,fs.readFileSync(path.join(root,file)));
 fs.cpSync(path.join(root, 'apps/buildings'), path.join(output, 'buildings'), {recursive: true});
 write('buildings/references.json', fs.readFileSync(path.join(root, 'art/buildings/reference-register.json')));
 write('upstream.json', JSON.stringify(sources, null, 2));

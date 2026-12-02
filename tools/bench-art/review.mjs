@@ -1,0 +1,11 @@
+import fs from 'node:fs';import path from 'node:path';
+import {withArtReview,projectRoot} from '../art-review-browser.mjs';
+import './baseline.mjs';
+const out=path.join(projectRoot,'docs/reviews/reusable-bench/art-correction');fs.mkdirSync(out,{recursive:true});
+const scenes=[['contact-sheet','contact'],['before-after','compare'],['honey-close','close&finish=honey'],['walnut-close','close&finish=walnut'],['back-close','close&finish=honey&view=back'],['side-close','close&finish=honey&view=side'],['native-scale','native'],['game-distance','game']];
+const only=process.argv.includes('--only')?process.argv[process.argv.indexOf('--only')+1]:null,selected=only?scenes.filter(s=>s[0]===only):scenes;if(!selected.length)throw Error('Unknown named review view.');
+await withArtReview('Artist bench construction/paint correction: source-native views and matched style comparisons',async({page,baseURL})=>{
+ const prior=only&&fs.existsSync(path.join(out,'source-review.json'))?JSON.parse(fs.readFileSync(path.join(out,'source-review.json'),'utf8')).views:[],results=new Map(prior.map(r=>[r.view,r]));
+ for(const [name,mode] of selected){await page.setViewportSize({width:1400,height:960});await page.goto(baseURL+'/tools/bench-art/viewer.html?mode='+mode);await page.waitForFunction(()=>window.benchArtReview?.ready);await page.screenshot({path:path.join(out,name+'.png'),fullPage:true});const proof=await page.evaluate(()=>({counts:window.benchArtReview.snapshot(),cameras:window.benchArtReview.comparisons,native:window.benchArtReview.native}));if(proof.cameras.some(c=>!c.identical))throw Error('Matched comparison cameras differ.');if(proof.native.some(n=>n.scaled!==false||n.gripErrorM>1e-5))throw Error('Native reference was rescaled/misattached.');results.set(name,{view:name,...proof});await page.evaluate(()=>window.benchArtReview.retire());fs.writeFileSync(path.join(out,'source-review.json'),JSON.stringify({source:true,baseline:'5062fa1a1341b91bacab0d694854bbe669f9c069',views:scenes.map(s=>results.get(s[0])).filter(Boolean)},null,2)+'\n');}
+},{source:true,output:'bench-painted-art-review',owner:'01a18109-8bdd-73a2-b61a-3d2cd8f8fcb3',timeoutMs:300000});
+console.log('Saved '+selected.length+' source views; matched cameras/native scale passed. Temporary browser/server closed.');

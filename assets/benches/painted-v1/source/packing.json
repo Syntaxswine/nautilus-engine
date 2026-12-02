@@ -1,0 +1,25 @@
+{
+  "method": "Original built-in imagegen master; Lanczos3 resize to 1024 square; no recolour, repaint, synthesis or normal map.",
+  "versions": {
+    "sharp": "0.35.5",
+    "vips": "8.18.7"
+  },
+  "source": {
+    "path": "assets/benches/painted-v1/source/bench-master.png",
+    "width": 1254,
+    "height": 1254,
+    "bytes": 2559686,
+    "sha256": "4bc79f1adca717d992fa9e0d213da11be8c13a8de92a3da367ad0b589046e4bd"
+  },
+  "runtime": {
+    "path": "assets/benches/painted-v1/bench-atlas.png",
+    "width": 1024,
+    "height": 1024,
+    "channels": 3,
+    "bytes": 1599049,
+    "sha256": "3571c3cea8126579ba0e079f4aa076f9572355991fbe7244c831c075a876adbe",
+    "rgba8BaseBytes": 4194304,
+    "rgba8MipChainBytes": 5592404
+  },
+  "layout": "Two 512x1024 finish halves; five broad board rows, one four-post row, one three-rail row, one four-cap row. See paint-layout.js. UVs inset 4 pixels from each tile edge."
+}

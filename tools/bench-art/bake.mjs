@@ -1,0 +1,11 @@
+// Mechanical packing only; all artwork lives in the retained imagegen master.
+import fs from 'node:fs';import path from 'node:path';import os from 'node:os';
+import {createRequire} from 'node:module';import {fileURLToPath} from 'node:url';import {createHash} from 'node:crypto';
+const root=path.resolve(path.dirname(fileURLToPath(import.meta.url)),'../..');
+let sharp;try{sharp=createRequire(import.meta.url)('sharp');}catch{sharp=createRequire(path.join(os.homedir(),'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/sharp/package.json'))('sharp');}
+const base='assets/benches/painted-v1/',master=base+'source/bench-master.png',target=base+'bench-atlas.png',record=base+'source/packing.json';
+const hash=bytes=>createHash('sha256').update(bytes).digest('hex'),input=fs.readFileSync(path.join(root,master));
+const sourceMeta=await sharp(input).metadata(),output=await sharp(input).resize(1024,1024,{fit:'fill',kernel:'lanczos3'}).removeAlpha().png({compressionLevel:9,adaptiveFiltering:true,palette:false}).toBuffer();
+const report={method:'Original built-in imagegen master; Lanczos3 resize to 1024 square; no recolour, repaint, synthesis or normal map.',versions:{sharp:sharp.versions.sharp,vips:sharp.versions.vips},source:{path:master,width:sourceMeta.width,height:sourceMeta.height,bytes:input.length,sha256:hash(input)},runtime:{path:target,width:1024,height:1024,channels:3,bytes:output.length,sha256:hash(output),rgba8BaseBytes:1024*1024*4,rgba8MipChainBytes:4*(4**11-1)/3},layout:'Two 512x1024 finish halves; five broad board rows, one four-post row, one three-rail row, one four-cap row. See paint-layout.js. UVs inset 4 pixels from each tile edge.'};
+if(process.argv.includes('--check')){if(!output.equals(fs.readFileSync(path.join(root,target))))throw Error('Packed texture differs');if(JSON.stringify(report)!==JSON.stringify(JSON.parse(fs.readFileSync(path.join(root,record),'utf8'))))throw Error('Packing record differs');console.log('Master/packing bytes and source hashes reproduce exactly.');}
+else{fs.writeFileSync(path.join(root,target),output);fs.writeFileSync(path.join(root,record),JSON.stringify(report,null,2)+'\n');console.log(JSON.stringify(report,null,2));}
