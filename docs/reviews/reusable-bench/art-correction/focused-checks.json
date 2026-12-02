@@ -1,0 +1,19 @@
+{
+  "passed": true,
+  "focusedTests": 15,
+  "commands": [
+    "node --test tests/bench-assets.test.mjs tests/bench-art.test.mjs",
+    "node tools/bench-art/bake.mjs --check",
+    "node tools/bench-art/baseline.mjs --check"
+  ],
+  "sourceDigestsVerified": 12,
+  "acceptedStyleReferenceBytesVerified": 2,
+  "publicFilesByteIdentical": [
+    "packages/bench-assets/index.js",
+    "packages/bench-assets/index.d.ts",
+    "packages/bench-assets/three.d.ts",
+    "packages/bench-assets/usage-card.json"
+  ],
+  "determinism": "Exact Three position/normal/UV/index array equality across instances; finish UVs differ by exactly 0.5 U and retain V; exact saved-master packing reproduction.",
+  "wholeEngineGates": "Not run at this art-only checkpoint, as assigned. Coder owns successor registration and installed-package integration."
+}
