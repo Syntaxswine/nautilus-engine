@@ -1,0 +1,177 @@
+{
+  "base": "364cc8bd90d6eb96bd71e69491311fef3cb4886b",
+  "focusedTests": 7,
+  "acceptedProviderAssetApiFilesModified": 0,
+  "resourcePinsVerified": 16,
+  "profileCount": 2,
+  "profileJsonBytes": 22716,
+  "bench": {
+    "nativeDimensions": "pass",
+    "construction": "pass: six seat/bearer and four sitting-side back/post contacts",
+    "skin": "accepted art reused unchanged; matched rendered style evidence",
+    "standingReference": {
+      "status": "pass",
+      "model": "goat",
+      "profile": "native-mammal-walk-v1",
+      "heightM": 1.64951753616333,
+      "nativeScale": 1
+    },
+    "seatedReference": {
+      "status": "partial reference only; no sitting clearance pass",
+      "pose": "goat-seated-reference-study-v1",
+      "hipHeightM": 0.5700000000000001,
+      "seatTopM": 0.480000000372529,
+      "kneeHeightM": 0.46262250161131774,
+      "kneeBeyondSeatFrontM": 0.06883768005997887,
+      "solesM": {
+        "1": -2.7755575615628914e-17,
+        "-1": -2.7755575615628914e-17
+      },
+      "walkingSkinInsideSeatVertexCount": 42,
+      "benchDefectEstablished": false,
+      "coverage": "Joint/scale/sole comparison usable; walking skin overlaps seat, so surface fit remains unresolved. No production sitting/ergonomic pass."
+    },
+    "negativeControls": [
+      {
+        "id": "accepted",
+        "constructionPass": true,
+        "seatTopM": 0.480000000372529,
+        "seatBearerPasses": 6,
+        "backPostPasses": 4
+      },
+      {
+        "id": "raised-seat",
+        "constructionPass": false,
+        "seatTopM": 0.660000000372529,
+        "seatBearerPasses": 0,
+        "backPostPasses": 4
+      },
+      {
+        "id": "reversed-back",
+        "constructionPass": false,
+        "seatTopM": 0.480000000372529,
+        "seatBearerPasses": 6,
+        "backPostPasses": 0
+      }
+    ],
+    "gameplay": {
+      "collision": false,
+      "support": false,
+      "sitting": false
+    }
+  },
+  "held": {
+    "ids": [
+      "sword",
+      "round-wood-shield"
+    ],
+    "nativeScale": 1,
+    "articulation": "{} only; unsupported draw/load rejected",
+    "actualPalmGripMaxErrorM": 2.237726045655905e-16,
+    "sockets": [
+      {
+        "name": "grip.main",
+        "parent": "fantasy-equipment:sword",
+        "position": [
+          0.18,
+          1.03,
+          0.12
+        ],
+        "quaternion": [
+          0,
+          0,
+          0,
+          1
+        ],
+        "nativeHand": "hand1",
+        "palm": [
+          0.18,
+          1.0299999999999998,
+          0.11999999999999997
+        ],
+        "errorM": 2.237726045655905e-16
+      },
+      {
+        "name": "grip.main",
+        "parent": "fantasy-equipment:round-wood-shield",
+        "position": [
+          0.25,
+          1.1,
+          -0.05
+        ],
+        "quaternion": [
+          0,
+          0.7071067811865475,
+          0,
+          0.7071067811865476
+        ],
+        "nativeHand": "hand-1",
+        "palm": [
+          0.2499999999999999,
+          1.1,
+          -0.05000000000000005
+        ],
+        "errorM": 1.2118257228641695e-16
+      }
+    ],
+    "idleWorldBounds": [
+      {
+        "id": "sword",
+        "min": [
+          0.027000002861022943,
+          0.8649999934434891,
+          0.08385985240340232
+        ],
+        "max": [
+          0.33299999713897704,
+          2.049999980926514,
+          0.15614014759659767
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      },
+      {
+        "id": "round-wood-shield",
+        "min": [
+          0.232999999076128,
+          0.7480000019073487,
+          -0.40199999809265136
+        ],
+        "max": [
+          0.44259999692440044,
+          1.4519999980926515,
+          0.30199999809265143
+        ],
+        "scale": [
+          1,
+          1,
+          1
+        ]
+      }
+    ],
+    "seatingChecks": "not applicable",
+    "actionAuthority": false
+  },
+  "proof": {
+    "sourceImageCount": 6,
+    "sourceActorRestorations": 12,
+    "negativeCamerasIdentical": true,
+    "actualRenderGameCamera": {
+      "actualRenderUsedDeclaredCamera": true,
+      "cameraType": "PerspectiveCamera",
+      "horizontalDistanceM": 11,
+      "position": [
+        9,
+        5.2,
+        6.324555320336759
+      ],
+      "fovDegrees": 32,
+      "actorScale": 1
+    },
+    "threeInstanceGPUOwnerRetirement": "pass, geometries/textures return to zero despite throwing/reentrant observer",
+    "wholeEngineGates": "Not run for this source-only art/content checkpoint; Coder owns accepted integration."
+  }
+}
