@@ -179,9 +179,9 @@ For a detailed room, visual approval establishes the target appearance. Reusabil
 
 ## Worked example reuse a wooden bench
 
-The initial bench shown below is being revised: its backrest/support arrangement and painterly skin need correction. The existing edit/save/reuse exercise remains available at the pinned baseline. Use the [accepted painted equipment](fantasy-equipment-painted.md) as the visual style reference while the Artist finishes the correction.
+This example uses the accepted original painted bench art revision at [fixed source f8d907c689044df51e99065779838f7b43581b49](https://github.com/Syntaxswine/nautilus-engine/tree/f8d907c689044df51e99065779838f7b43581b49). Its back boards meet the seatward post faces, and individual honey/walnut board, post, rail and end-grain patches supply the painted detail. The technical baseline's public IDs, content version, saved world and host ownership remain compatible. Use this checkout's worked guide and its exact installed archive provenance for the corrected art binding.
 
-![Reusable wooden bench in the independent consumer](examples/agent-primer/bench-initial.png)
+![Corrected painted wooden bench in the independent installed consumer](examples/agent-primer/bench-initial.png)
 
 The bench has twelve named structural parts, honey and walnut finishes, and native bounds of 1 m × 0.5 m × 0.88 m. Its selected content version fixes the parts and paint. It is explicitly visual-only; games choose their collision, support and sitting behavior.
 
@@ -191,7 +191,7 @@ The bench has twelve named structural parts, honey and walnut finishes, and nati
 
 3. Use **Save here** and **Export world**. Try **Native fixture → Restore saved**, and import the export through **Import world**. A browser save also records the working floor; plain world JSON preserves the world, with floor selection supplied by the editor.
 
-4. Open the export in the independent consumer described by the [complete worked guide](https://github.com/Syntaxswine/nautilus-engine/blob/dc9539906f04175b0e60b7fc7bebbdf62d4bdc7a/docs/reusable-bench.md). It uses public imports/resources from a real installed compatibility archive and retains the surrounding world as data while drawing the selected bench and metre grid.
+4. Open the export in the independent consumer described by the [complete worked guide](reusable-bench.md). It uses public imports/resources from a real installed compatibility archive and retains the surrounding world as data while drawing the selected bench and metre grid.
 
 [Bench example exported from the native height workshop](examples/agent-primer/bench.world.json)
 

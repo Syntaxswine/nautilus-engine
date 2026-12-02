@@ -21,9 +21,9 @@ assert.equal(token(all.slice(0,reviewed.precedingRows)),reviewed.precedingRowsDi
 assert.deepEqual(all.slice(reviewed.precedingRows,railwayEnd),railway,'Railway retains only its reviewed rows after the preceding catalogue');
 assert.equal(vehicles.length,24);assert.equal(token(vehicles),'a07ef3419bf0533f7fc0c925c210653bb1a0d21862825526bacc4fcbbdda7658','Exactly the approved eight road bodies and three finishes');
 assert.ok(vehicles.every(row=>row.id.startsWith('vehicle:')&&row.source.commit==='5d8962e7764bce3fcfff8f4dfd4883bfec97b0ee'));
-// Exact two accepted bench rows from ba5ec7df; earlier catalogue/vehicle pins stay exact.
+// Exact two painted bench rows from accepted f8d907c6; earlier catalogue/vehicle pins stay exact.
 assert.deepEqual(benches.map(row=>row.id),['nautilus:wooden-bench:honey','nautilus:wooden-bench:walnut']);
-assert.equal(token(benches),'1888b2ea51ff279469bf407d1ed19fff850b5e18e1c7fccfddae35e80a28628f','Exactly the accepted native bench finishes, parts, source and visual-only role');
+assert.equal(token(benches),'02cba35f7f82439fb6b3f152915944f429e053aeb98f7fcd24442df358fb0d57','Exactly the accepted painted bench finishes, parts, source and visual-only role');
 assert.deepEqual(railway.map(row=>row.id),reviewed.ids);
 assert.equal(token(railway),reviewed.rowsDigest,'Reviewed Railway rows');
 assert.equal(token(all.slice(0,407)),fixture.originalAssetRowsDigest);assert.equal(token(Assets.listSharedAssets({category:'Artwork'})),fixture.discoveryRowsDigest);assert.equal(Assets.listSharedAssets({category:'Buildings'}).length,61);

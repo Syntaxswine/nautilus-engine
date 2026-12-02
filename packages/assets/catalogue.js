@@ -8155,12 +8155,12 @@ export const SHARED_ASSETS = [
         "bounds": {
           "min": {
             "x": -0.44,
-            "y": 0.16,
+            "y": 0.19,
             "h": 0
           },
           "max": {
             "x": -0.38,
-            "y": 0.22,
+            "y": 0.25,
             "h": 0.88
           }
         },
@@ -8172,12 +8172,12 @@ export const SHARED_ASSETS = [
         "bounds": {
           "min": {
             "x": 0.38,
-            "y": 0.16,
+            "y": 0.19,
             "h": 0
           },
           "max": {
             "x": 0.44,
-            "y": 0.22,
+            "y": 0.25,
             "h": 0.88
           }
         },
@@ -8189,12 +8189,12 @@ export const SHARED_ASSETS = [
         "bounds": {
           "min": {
             "x": -0.5,
-            "y": 0.21,
+            "y": 0.15,
             "h": 0.58
           },
           "max": {
             "x": 0.5,
-            "y": 0.25,
+            "y": 0.19,
             "h": 0.69
           }
         },
@@ -8206,12 +8206,12 @@ export const SHARED_ASSETS = [
         "bounds": {
           "min": {
             "x": -0.5,
-            "y": 0.21,
+            "y": 0.15,
             "h": 0.73
           },
           "max": {
             "x": 0.5,
-            "y": 0.25,
+            "y": 0.19,
             "h": 0.86
           }
         },
@@ -8288,12 +8288,12 @@ export const SHARED_ASSETS = [
       "path": "packages/bench-assets/definition.js",
       "notice": "packages/bench-assets/NOTICE.md",
       "wood": {
-        "path": "vendor/farmyard-door-visuals/251bf8094b5f9ebe44208443084c1a6d6658512a/sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
-        "repository": "https://github.com/Syntaxswine/farmyard-commando",
-        "commit": "251bf8094b5f9ebe44208443084c1a6d6658512a",
-        "originalPath": "sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
-        "bytes": 2757790,
-        "sha256": "fd84b8b6dffb4974ce19c51d8a8e0dbe7295a2dddcf8c262eaa94e542ed64021"
+        "path": "assets/benches/painted-v1/bench-atlas.png",
+        "repository": "https://github.com/Syntaxswine/nautilus-engine",
+        "commit": "",
+        "originalPath": "assets/benches/painted-v1/source/bench-master.png",
+        "bytes": 1599049,
+        "sha256": "3571c3cea8126579ba0e079f4aa076f9572355991fbe7244c831c075a876adbe"
       }
     },
     "availability": "shared-bench-renderer",
@@ -8431,12 +8431,12 @@ export const SHARED_ASSETS = [
         "bounds": {
           "min": {
             "x": -0.44,
-            "y": 0.16,
+            "y": 0.19,
             "h": 0
           },
           "max": {
             "x": -0.38,
-            "y": 0.22,
+            "y": 0.25,
             "h": 0.88
           }
         },
@@ -8448,12 +8448,12 @@ export const SHARED_ASSETS = [
         "bounds": {
           "min": {
             "x": 0.38,
-            "y": 0.16,
+            "y": 0.19,
             "h": 0
           },
           "max": {
             "x": 0.44,
-            "y": 0.22,
+            "y": 0.25,
             "h": 0.88
           }
         },
@@ -8465,12 +8465,12 @@ export const SHARED_ASSETS = [
         "bounds": {
           "min": {
             "x": -0.5,
-            "y": 0.21,
+            "y": 0.15,
             "h": 0.58
           },
           "max": {
             "x": 0.5,
-            "y": 0.25,
+            "y": 0.19,
             "h": 0.69
           }
         },
@@ -8482,12 +8482,12 @@ export const SHARED_ASSETS = [
         "bounds": {
           "min": {
             "x": -0.5,
-            "y": 0.21,
+            "y": 0.15,
             "h": 0.73
           },
           "max": {
             "x": 0.5,
-            "y": 0.25,
+            "y": 0.19,
             "h": 0.86
           }
         },
@@ -8564,12 +8564,12 @@ export const SHARED_ASSETS = [
       "path": "packages/bench-assets/definition.js",
       "notice": "packages/bench-assets/NOTICE.md",
       "wood": {
-        "path": "vendor/farmyard-door-visuals/251bf8094b5f9ebe44208443084c1a6d6658512a/sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
-        "repository": "https://github.com/Syntaxswine/farmyard-commando",
-        "commit": "251bf8094b5f9ebe44208443084c1a6d6658512a",
-        "originalPath": "sites/tactical-animal/dist/aft/assets/environment/hybrid-surfaces/wood-factory-v2.png",
-        "bytes": 2757790,
-        "sha256": "fd84b8b6dffb4974ce19c51d8a8e0dbe7295a2dddcf8c262eaa94e542ed64021"
+        "path": "assets/benches/painted-v1/bench-atlas.png",
+        "repository": "https://github.com/Syntaxswine/nautilus-engine",
+        "commit": "",
+        "originalPath": "assets/benches/painted-v1/source/bench-master.png",
+        "bytes": 1599049,
+        "sha256": "3571c3cea8126579ba0e079f4aa076f9572355991fbe7244c831c075a876adbe"
       }
     },
     "availability": "shared-bench-renderer",
