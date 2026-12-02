@@ -1,9 +1,12 @@
 // Host-supplied Three and material only. No fetch, timer, renderer or texture owner.
 import {benchContent,inspectBenchWorld,BenchError} from './index.js';
 import {BENCH_PARTS,BENCH_FINISHES,BENCH_WOOD} from './definition.js';
+import {createOwnedCleanup} from '../native-actors/owned-cleanup.js';
 export function benchResourceURLs(){return {wood:new URL('../../'+BENCH_WOOD.path,import.meta.url).href};}
-const aggregate=errors=>{if(errors.length)throw new AggregateError(errors,'Bench retirement failed for '+errors.length+' owned cleanup action(s).');};
-function lifetime(){let retired=false;const cleanups=[];return {own(value){cleanups.push(()=>value.dispose());return value;},defer(fn){cleanups.push(fn);},get retired(){return retired;},dispose(){if(retired)return;retired=true;const work=cleanups.splice(0).reverse(),errors=[];for(const fn of work)try{fn();}catch(error){errors.push(error);}aggregate(errors);}};}
+// Reuse the accepted engine-owned native lifetime. It isolates each dispose
+// listener, including Three's lazily registered GPU release hooks, then reports
+// aggregate failures after all resources drain. Borrowed paint never enters it.
+const lifetime=()=>createOwnedCleanup('Bench retirement completed with owned cleanup failures.');
 function optionsData(input,allowed,required=[]){if(!input||Object.getPrototypeOf(input)!==Object.prototype||Reflect.ownKeys(input).some(key=>typeof key!=='string'||!allowed.includes(key)))throw new BenchError('BENCH_MODEL_OPTIONS','/options','Supply only the declared bench presentation options.');const descriptors=Object.getOwnPropertyDescriptors(input);if(required.some(key=>!Object.hasOwn(descriptors,key))||Object.values(descriptors).some(value=>!value.enumerable||!Object.hasOwn(value,'value')))throw new BenchError('BENCH_MODEL_OPTIONS','/options','Supply explicit own option values without accessors.');return Object.fromEntries(Object.entries(descriptors).map(([key,value])=>[key,value.value]));}
 function paintUV(geometry,part){
  const positions=geometry.attributes.position,normals=geometry.attributes.normal,uv=geometry.attributes.uv,axes=['x','h','y'],grain=axes.indexOf(part.grainAxis),lengths=[part.bounds.max.x-part.bounds.min.x,part.bounds.max.h-part.bounds.min.h,part.bounds.max.y-part.bounds.min.y];

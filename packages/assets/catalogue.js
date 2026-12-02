@@ -8224,12 +8224,12 @@ export const SHARED_ASSETS = [
           "min": {
             "x": -0.43,
             "y": -0.2,
-            "h": 0.17
+            "h": 0.38
           },
           "max": {
             "x": -0.39,
             "y": 0.22,
-            "h": 0.22
+            "h": 0.43
           }
         },
         "grainAxis": "y",
@@ -8241,12 +8241,12 @@ export const SHARED_ASSETS = [
           "min": {
             "x": 0.39,
             "y": -0.2,
-            "h": 0.17
+            "h": 0.38
           },
           "max": {
             "x": 0.43,
             "y": 0.22,
-            "h": 0.22
+            "h": 0.43
           }
         },
         "grainAxis": "y",
@@ -8500,12 +8500,12 @@ export const SHARED_ASSETS = [
           "min": {
             "x": -0.43,
             "y": -0.2,
-            "h": 0.17
+            "h": 0.38
           },
           "max": {
             "x": -0.39,
             "y": 0.22,
-            "h": 0.22
+            "h": 0.43
           }
         },
         "grainAxis": "y",
@@ -8517,12 +8517,12 @@ export const SHARED_ASSETS = [
           "min": {
             "x": 0.39,
             "y": -0.2,
-            "h": 0.17
+            "h": 0.38
           },
           "max": {
             "x": 0.43,
             "y": 0.22,
-            "h": 0.22
+            "h": 0.43
           }
         },
         "grainAxis": "y",

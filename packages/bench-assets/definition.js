@@ -15,8 +15,8 @@ export const BENCH_PARTS=freeze([
  box('leg-back-right',.38,.44,.16,.22,0,.88,'h',3),
  box('back-lower',-.5,.5,.21,.25,.58,.69,'x',2),
  box('back-upper',-.5,.5,.21,.25,.73,.86,'x',3),
- box('rail-left',-.43,-.39,-.20,.22,.17,.22,'y',1),
- box('rail-right',.39,.43,-.20,.22,.17,.22,'y',2),
+ box('rail-left',-.43,-.39,-.20,.22,.38,.43,'y',1),
+ box('rail-right',.39,.43,-.20,.22,.38,.43,'y',2),
  box('rail-front',-.4,.4,-.19,-.15,.20,.25,'x',0)
 ]);
 export const BENCH_FINISHES=freeze([{id:'honey',label:'Honey wood',tint:0xffe7b5},{id:'walnut',label:'Walnut wood',tint:0x9c7864}]);

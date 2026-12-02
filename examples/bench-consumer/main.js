@@ -16,7 +16,17 @@ function ensurePaint(){
  if(paint)return Promise.resolve(paint);if(paintPromise)return paintPromise;
  let resolve,reject,returned;const pending=new Promise((yes,no)=>{resolve=yes;reject=no;});paintPromise=pending;rejectPaint=reject;
  const failed=error=>{if(paintPromise!==pending)return;release(returned);texture=null;paintPromise=null;reject(error);};
- try{returned=watchTexture(new THREE.TextureLoader().load(benchResourceURLs().wood,value=>{watchTexture(value);if(closed||paintPromise!==pending){release(value);return;}try{texture=value;texture.colorSpace=THREE.SRGBColorSpace;paint=new THREE.MeshStandardMaterial({map:texture,color:0xffffff,roughness:.92});paint.addEventListener('dispose',()=>counts.materialDisposals++);resolve(paint);}catch(error){release(value);failed(error);}},undefined,()=>failed(Error('Accepted wood paint could not load.'))));if(closed||paintPromise!==pending)release(returned);else texture=returned;}catch(error){failed(error);}return pending;
+ try{
+  // This host owns the pending input too. Texture disposal alone cannot detach
+  // a held ImageLoader request. Clear/unload keeps warm paint; final teardown
+  // disposes this Texture and detaches its pending native image before return.
+  const image=document.createElement('img');returned=watchTexture(new THREE.Texture(image));texture=returned;let loading=true;
+  const detach=()=>{image.removeEventListener('load',loaded);image.removeEventListener('error',failure);};
+  const loaded=()=>{if(!loading)return;loading=false;detach();if(closed||paintPromise!==pending){release(returned);return;}try{returned.needsUpdate=true;returned.colorSpace=THREE.SRGBColorSpace;paint=new THREE.MeshStandardMaterial({map:returned,color:0xffffff,roughness:.92});paint.addEventListener('dispose',()=>counts.materialDisposals++);resolve(paint);}catch(error){failed(error);}};
+  const failure=()=>{if(!loading)return;loading=false;detach();failed(Error('Accepted wood paint could not load.'));};
+  returned.addEventListener('dispose',()=>{if(loading){loading=false;detach();image.removeAttribute('src');}});
+  image.addEventListener('load',loaded);image.addEventListener('error',failure);image.src=benchResourceURLs().wood;
+ }catch(error){failed(error);}return pending;
 }
 async function load(input){
  if(closed)return {ok:false,code:'CONSUMER_RETIRED'};const ticket=++request,baseRevision=revision;let candidate,committed=false;
