@@ -1,5 +1,7 @@
 # Extended-world editor implementation map
 
+Current workshop: **Nautilus Toolkit**. See [branding compatibility](branding.md) for retained public imports, content IDs and saved-state names.
+
 Reviewed baseline: `ddfd43cf4b156eeb82b5c27772fe977ec10b0633`, Nautilus 0.7.0. This records the editor-owned native fixture and a separate authoring host built on the [reviewed world contract](extended-world-core.md). Legacy map/block limits and the pending furniture/window branches stay separate. Root package, capability, version, distribution and main-editor launch wiring belong to the architect.
 
 After `npm run build`, serve `dist/` and open [the extended-world workshop](../examples/extended-world.html). This is a **built-only** entry: the existing build copies `apps/editor/*.js` to `app/` and every example/dependency into the static bundle. It has its own five-label controller and one keyboard owner; it does not install itself over the inherited map editor.

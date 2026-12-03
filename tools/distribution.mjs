@@ -1,3 +1,4 @@
+import {toolkitPackageFiles} from './toolkit-branding.mjs';
 import fs from 'node:fs';
 import path from 'node:path';
 import os from 'node:os';
@@ -74,6 +75,7 @@ export function distribution(profile = 'compatibility') {
   if(profile==='renderer'||profile==='compatibility')extras.push('packages/native-actors/crawl-three.d.ts');
   if(profile!=='assets')extras.push('docs/reviews/native-paint-lifecycle/paint-source.json');
   if(profile==='compatibility')extras.push('examples/shared-stealth/index.html','examples/shared-stealth/host.mjs','examples/shared-stealth/main.mjs');
+  extras.push(...toolkitPackageFiles());
   const files = [...new Set([...moduleClosure(Object.values(exports)), ...extras, ...supportFiles()])].sort();
   if (files.some(file => (file.startsWith('vendor/farmyard-grenades/')||file.startsWith('vendor/farmyard-grenade-visuals/')))) throw Error('Distribution includes test-only Farmyard grenade game sources.');
   if (profile === 'core' && files.some(file => /(?:^|\/)(?:three(?:\.module|\.core|\.tsl)?\.js|painted-[^/]+\.js)$/.test(file))) throw Error('Headless core distribution reaches renderer machinery.');

@@ -1,4 +1,4 @@
-# Asset workflow studio
+# Asset workflow studio · Nautilus Toolkit
 
 Open **Map workshop → Asset library → Asset workflows**. The separate shipped studio at `apps/asset-studio/` looks up public assets and methods, loads applicable constraints/templates, previews supported configurations and exports a version-one authoring project. The original map stays open. Existing library placement needs no new checklist.
 

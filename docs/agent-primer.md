@@ -1,6 +1,10 @@
-# Nautilus Engine primer for new agents
+# Nautilus Toolkit primer for new agents
 
-Nautilus is a shared creative engine: a workshop, reusable content library and set of optional runtime systems. A project grows from those shared foundations and can return useful assets, components, tools and knowledge for the next creator. Learn both directions of that relationship before treating Nautilus as a dependency.
+a home that grows with you.
+
+The current product name is Nautilus Toolkit; [compatibility identities](branding.md) and all fixed source links stay valid.
+
+Nautilus Toolkit is a shared creative toolkit: a workshop, reusable content library and set of optional runtime systems. A project grows from those shared foundations and can return useful assets, components, tools and knowledge for the next creator. Learn both directions of that relationship before treating Nautilus as a dependency.
 
 This guide is for an agent arriving without project history. Start with one small, complete workflow, identify the public contracts it uses, and leave a contribution another agent can understand and reuse. An existing game can adopt one module while retaining its working systems; migrate further only as each boundary proves useful.
 

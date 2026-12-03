@@ -77,7 +77,7 @@ function settingsDialog({signal}={}){
 const menu=mountTitleScreen($('title-mount'),{
   title:'Beyond\nthe threshold',eyebrow:'A NAUTILUS FIELD STUDY',tagline:'Every world begins with a way in.',edition:'REFERENCE YARD / STANDARD GAME SYSTEMS',
   art:{src:'./threshold-art.svg',alt:'A warm doorway above a flight of stone steps in a green industrial courtyard.',caption:'An open door. A higher point of view.'},
-  credits:['Original interface, yard and illustration: Nautilus Engine.','Shared world queries and floor conventions: Nautilus native-height world v1.','This study demonstrates reusable systems. Game-specific missions and rules belong to each game.'],
+  credits:['Original interface, yard and illustration: Nautilus Toolkit.','Shared world queries and floor conventions: Nautilus native-height world v1.','This study demonstrates reusable systems. Game-specific missions and rules belong to each game.'],
   async checkSave({signal}){await Promise.resolve();if(retired||signal.aborted)return {available:false};const saved=readSave();return {available:!!saved,summary:saved?'Threshold yard · '+(saved.actor.traversal?'on the stairs':'floor '+(saved.actor.floorId==='floor-1'?'2':'1')):''};},
   async onStart({signal}){
     if(retired||signal.aborted)return;

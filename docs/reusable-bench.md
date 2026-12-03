@@ -1,4 +1,6 @@
-# Reuse a wooden bench
+# Reuse a wooden bench · Nautilus Toolkit
+
+Current workshop: **Nautilus Toolkit**. See [branding compatibility](branding.md) for retained public imports, content IDs and saved-state names.
 
 This small worked example follows discovery → placement/edit → save/export → reopen → independent reuse. The editor entry is the **separate native-height workshop**, `examples/extended-world.html`. From the main map workshop, use About → Open the native-height workshop. Its bench is not an inherited Objects prop, and no AFT map/block meaning is replaced.
 
