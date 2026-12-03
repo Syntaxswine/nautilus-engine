@@ -79,7 +79,7 @@ const checkSignal = signal => {
 const draw = () => { readout.textContent = 'Your scene is ready. Turn ' + live.turn; };
 const title = mountTitleScreen(titleRoot, {
   title: 'Your world', tagline: 'A place worth entering.',
-  credits: ['Example: Nautilus Engine. Replace with your actual game credits.'],
+  credits: ['Example: Nautilus Toolkit. Replace with your actual game credits.'],
   newGameWarning: 'Replace this example’s in-memory checkpoint?',
   async checkSave({signal}) {
     checkSignal(signal);

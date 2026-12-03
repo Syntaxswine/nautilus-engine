@@ -1,4 +1,4 @@
-# Editor asset integration
+# Editor asset integration · Nautilus Toolkit
 
 The editor owns asset discovery, visual consistency, preview and placement bindings. Use the existing pinned assets as the baseline; future asset work enters through reviewed commits and the intake process in [upstream-updates.md](upstream-updates.md).
 

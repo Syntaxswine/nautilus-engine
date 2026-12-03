@@ -3,7 +3,7 @@ import {blankMap} from './index.js';
 // A small authored yard inside the inherited full-sector format. This is a
 // portable demonstration blueprint, not a mission or a generated campaign.
 export function exampleYard() {
-  const map = blankMap('Nautilus · Workshop yard');
+  const map = blankMap('Nautilus Toolkit · Workshop yard');
   for (let y = 2; y < 23; y++) for (let x = 2; x < 26; x++) map.terrain[y][x] = 'ground-concrete';
   for (let y = 3; y < 14; y++) for (let x = 4; x < 15; x++) map.terrain[y][x] = 'floor';
   for (let x = 4; x < 15; x++) { map.edges['s:' + x + ':2'] = 'wall-brick'; map.edges['s:' + x + ':13'] = 'wall-brick'; }

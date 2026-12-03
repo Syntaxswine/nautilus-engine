@@ -1,4 +1,10 @@
-# Nautilus Engine
+<img src="assets/branding/nautilus-toolkit/emblem.png" width="180" height="180" alt="">
+
+# Nautilus Toolkit
+
+a home that grows with you.
+
+The public product name is Nautilus Toolkit. [Branding and compatibility](docs/branding.md) explains the retained SDK, save and repository identities.
 
 A shared foundation for Animal Factory Tactics 3D, Farmyard Commando and Tinderbox. Optional modules cover map authoring, assets, rules, native-height worlds, interactions and game UI.
 
