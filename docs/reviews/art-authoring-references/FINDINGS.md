@@ -1,0 +1,13 @@
+# Actual-player fit finding
+
+The accepted bench is unchanged. The normal native goat at scale 1 is **1.649517536 m** high. The seated study borrows the actual source skeleton and painting, lowers the root by **0.23 m**, and solves its unchanged leg chains to the original sole height. The production checkpoint/state is untouched and the borrowed transforms/visibility are restored. The reference must have exclusive use of a paused preview actor; do not apply it to a live, concurrently updated player.
+
+The actual seated joints in this fixture are hip **0.570 m**, knee **0.4626225 m**, with the seat top at **0.480 m**. The knee projects **0.0688377 m** beyond the front edge. Both soles stay at ground within floating-point tolerance. Thigh/shin lengths remain **0.30938164 / 0.36166559 m**. The actor origin is 0.05 m toward the front of bench centre, keeping the lower back ahead of the boards. This fixed authored pose/placement is used for all controls; a bad bench never moves or resizes the player to fit.
+
+The [side/front view](previews/seated.png) also exposes an unresolved surface limit: **42 actual indexed garment vertices lie inside the seat-board volumes**. The supplied walking cloth skin has no seated corrective. Bone alignment and grounded feet therefore do **not** prove production sitting clearance. Samples and exact part/vertex indices are recorded under `fit` in [source-review.json](source-review.json). Sampling is a limited review observation: zero sampled vertices would not certify triangle/solid collision freedom.
+
+This is a concrete reference-pose/skinning limitation, not an established bench geometry defect. No accepted asset/provider is changed. The standing comparison, native dimensions, bone lengths, hand grips, style and wrong-height/reversed-back controls remain useful independently. If a future tranche requires actual sitting, the bounded next step is a separately reviewed native seated pose/cloth corrective and contact policy for the intended species/outfits. Do not resize the bench or add a sit role merely to hide the overlap.
+
+The [negative controls](previews/negative.png) distinguish failures that a bounding box alone misses. Raising only the three seat slats to **0.66 m** loses all six bearer contacts and places the fixed hip 0.09 m below the seat. Reversing the back loses all four seating-side board/post contacts. The player pose, scale, light and camera stay identical.
+
+For the held profile, the actual sword/shield palm-to-grip discrepancies are about **2.24e-16 m** in the declared idle/guard pose. Their seating checks are N/A. The sword tip reaches approximately **2.05 m** above ground in that pose; this open reference yard does not certify ceiling/door clearance or combat behavior.

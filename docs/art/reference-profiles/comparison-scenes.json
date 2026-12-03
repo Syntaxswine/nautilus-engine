@@ -1,0 +1,70 @@
+{
+  "contentVersion": 1,
+  "purpose": "Artist-owned plain reference inputs for the shared authoring adapter; not a registered gameplay or public schema",
+  "base": "364cc8bd90d6eb96bd71e69491311fef3cb4886b",
+  "coordinates": "Nautilus world x/y horizontal, h up; Three (x,h,y)",
+  "nativeScale": 1,
+  "actor": {
+    "model": "goat",
+    "runtimeContract": "nautilus-native-actors",
+    "runtimeContractVersion": 1,
+    "runtimeProfile": "native-mammal-walk-v1",
+    "runtimeRoles": ["idle", "walk"],
+    "motion": "neutral-only",
+    "restForward": "+X in Three",
+    "nativeHeightM": 1.64951753616333
+  },
+  "bench": {
+    "family": "nautilus:wooden-bench",
+    "contentVersion": "1.0.0",
+    "finishes": ["honey", "walnut"],
+    "yawRadians": 1.5707963267948966,
+    "position": {"x": 0, "y": 0, "h": 0},
+    "reason": "Turn the bench's negative-native-Y front into the goat's native +X forward; no scale transform"
+  },
+  "standingReference": {
+    "frontPosition": {"x": 0, "y": 1.15, "h": 0},
+    "sidePosition": {"x": 1, "y": 0, "h": 0},
+    "reason": "Place the standing player beside the bench in the relevant elevation, so neither hides the other's height"
+  },
+  "seatedReference": {
+    "status": "review-only authored joint reference; not a runtime role or sitting-clearance certificate",
+    "actorPosition": {"x": 0.05, "y": 0, "h": 0},
+    "reason": "Pelvis 5 cm toward the front of bench centre; approximately the centre of the usable seat depth. Same pose/placement for accepted and negative controls.",
+    "pose": {
+      "id": "goat-seated-reference-study-v1",
+      "model": "goat",
+      "hipDropM": 0.23,
+      "footForwardM": 0.34,
+      "handForwardM": 0.2,
+      "handHeightM": 0.6
+    },
+    "constraints": ["actual borrowed neutral goat rig", "unchanged limb lengths and scales", "restore every borrowed bone/root transform and rifle visibility", "keep source soles at ground", "no sitting command, animation provider, collider, support or shared state", "retain and label the walking-cloth overlap; do not fake a surface-fit pass"]
+  },
+  "negativeControls": [
+    {"id": "raised-seat", "partTranslations": [{"ids": ["seat-front", "seat-middle", "seat-back"], "deltaNative": {"x": 0, "y": 0, "h": 0.18}}], "expected": "seat top 0.66 m; six bearer contacts fail; the fixed player pose does not follow the wrong seat"},
+    {"id": "reversed-back", "partTranslations": [{"ids": ["back-lower", "back-upper"], "deltaNative": {"x": 0, "y": 0.06, "h": 0}}, {"ids": ["leg-back-left", "leg-back-right"], "deltaNative": {"x": 0, "y": -0.03, "h": 0}}], "expected": "four seating-side back/post checks fail; uprights protrude in front of boards"}
+  ],
+  "heldReference": {
+    "main": "sword",
+    "off": "round-wood-shield",
+    "finish": "standard",
+    "adapter": "packages/native-actors/melee-three.js",
+    "presentation": {"headingDeg": 0, "phase": "idle", "progress": 0, "pose": "slash", "guard": true, "draw": 0, "loaded": false},
+    "criteria": "Read actual grip.main socket world transforms and native palm offsets; do not infer action authority or apply seating checks"
+  },
+  "view": {
+    "front": {"directionThree": [1, 0, 0]},
+    "side": {"directionThree": [0, 0, 1]},
+    "threeQuarter": {"directionThree": [1, 0.32, 1]},
+    "orthographicHeightM": 2.08,
+    "rulerTickM": 0.1,
+    "gridCellM": 0.5,
+    "gameHorizontalDistanceM": 11,
+    "gameFovDegrees": 32,
+    "sameCameraLightForControls": true,
+    "lightRig": "accepted neutral painted-art review: hemisphere 2.25, warm key 3, cool fill 1.2; ACES exposure 1.10"
+  },
+  "fixture": "tools/art-authoring-references/viewer.html",
+  "previews": "docs/reviews/art-authoring-references/previews/"
+}

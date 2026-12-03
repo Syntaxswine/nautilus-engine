@@ -1,0 +1,291 @@
+{
+  "contentKind": "artist-template-reference",
+  "contentVersion": 1,
+  "status": "local-review-candidate; shared authoring adapter/registration is Coder-owned",
+  "base": "364cc8bd90d6eb96bd71e69491311fef3cb4886b",
+  "referenceActor": {
+    "id": "goat",
+    "contract": "nautilus-native-actors",
+    "contractVersion": 1,
+    "profile": "native-mammal-walk-v1",
+    "roles": [
+      "idle",
+      "walk"
+    ],
+    "nativeScale": 1,
+    "nativeHeightM": 1.64951753616333,
+    "origin": "original native ground origin; neutral forward +X in Three",
+    "data": {
+      "path": "vendor/aft/781246a668c723d5a4c5463e70534cc04b6a5641/dist/tactics/goat-10k-data.json",
+      "bytes": 410861,
+      "sha256": "71d31781159f782447cacd8c133d094408b9d13d1b6f35ac31af5ac8cd452b81",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    "paint": {
+      "path": "vendor/aft/781246a668c723d5a4c5463e70534cc04b6a5641/dist/assets/characters/lowpoly-proof/goat-worker-model-paint-v1.png",
+      "bytes": 1622867,
+      "sha256": "50e63428f990f31cdb2f6df0bee6a9ccb678860bf12dbc95a3fd6e87db73afea",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    "provider": {
+      "path": "packages/native-actors/three.js",
+      "bytes": 4490,
+      "sha256": "3d3bb2e7401ef924458521bb4f385a8378400e3d2c87e221eeba1f8f80a5de6e",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    "factory": {
+      "path": "vendor/aft/781246a668c723d5a4c5463e70534cc04b6a5641/dist/tactics/goat-worker.js",
+      "bytes": 818,
+      "sha256": "a66d29db4b734bb7c65014ed7bf4411792e06807e36953549f3417951356eb19",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    "rigSource": {
+      "path": "vendor/aft/781246a668c723d5a4c5463e70534cc04b6a5641/dist/tactics/horse-light-model.js",
+      "bytes": 25286,
+      "sha256": "9306a065aed75f3408fd1d5799164241fcfe9add59a6d1dad2568a615e469baa",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    }
+  },
+  "comparisonInput": "docs/art/reference-profiles/comparison-scenes.json",
+  "fixture": "tools/art-authoring-references/viewer.html",
+  "knowledge": "docs/art/painterly-production-notes.md",
+  "contributionTemplate": "docs/art/templates/artist-reference-contribution.md",
+  "id": "nautilus:art-reference:painted-bench",
+  "label": "Painted visual bench / small prop",
+  "applicability": {
+    "role": "visual-prop",
+    "use": [
+      "original small props with readable major pieces and deliberate skins",
+      "bench construction and actual-player visual proportion review"
+    ],
+    "exclude": [
+      "functional sitting/support/collision recipes",
+      "universal ergonomic certification",
+      "new model or repaint of this accepted asset"
+    ]
+  },
+  "asset": {
+    "family": "nautilus:wooden-bench",
+    "ids": [
+      "nautilus:wooden-bench:honey",
+      "nautilus:wooden-bench:walnut"
+    ],
+    "contentVersion": "1.0.0",
+    "profile": "native-visual-bench-v1",
+    "finishes": [
+      "honey",
+      "walnut"
+    ],
+    "dimensions": {
+      "width": 1,
+      "depth": 0.5,
+      "height": 0.88,
+      "metresPerUnit": 1
+    },
+    "bounds": {
+      "min": {
+        "x": -0.5,
+        "y": -0.25,
+        "h": 0
+      },
+      "max": {
+        "x": 0.5,
+        "y": 0.25,
+        "h": 0.88
+      }
+    },
+    "frame": {
+      "coordinates": "x/y horizontal; h up; Three (x,h,y)",
+      "origin": "ground-centre",
+      "front": "negative-y",
+      "yaw": "world x/y radians; quarter turns only"
+    },
+    "parts": [
+      "seat-front",
+      "seat-middle",
+      "seat-back",
+      "leg-front-left",
+      "leg-front-right",
+      "leg-back-left",
+      "leg-back-right",
+      "back-lower",
+      "back-upper",
+      "rail-left",
+      "rail-right",
+      "rail-front"
+    ],
+    "supportedEdits": [
+      "position-x-y",
+      "working-floor",
+      "quarter-turn",
+      "finish"
+    ],
+    "capabilities": {
+      "role": "visual-only",
+      "solid": false,
+      "support": false,
+      "sitting": false
+    }
+  },
+  "configurationLimits": {
+    "instances": 64,
+    "rotationsRadians": [
+      -3.141592653589793,
+      -1.5707963267948966,
+      0,
+      1.5707963267948966,
+      3.141592653589793
+    ],
+    "nativeScaleOnly": true,
+    "groundOriginMustEqualWorkingFloor": true,
+    "requires": [
+      "host existing Three",
+      "host material with bench atlas",
+      "explicit content id/version"
+    ],
+    "noGameplayAuthority": true
+  },
+  "semanticAnchors": {
+    "frame": "bench native x/y/h",
+    "groundOrigin": {
+      "position": {
+        "x": 0,
+        "y": 0,
+        "h": 0
+      }
+    },
+    "seatTop": {
+      "position": {
+        "x": 0,
+        "y": -0.05,
+        "h": 0.48
+      },
+      "normal": {
+        "x": 0,
+        "y": 0,
+        "h": 1
+      }
+    },
+    "frontEdge": {
+      "position": {
+        "x": 0,
+        "y": -0.25,
+        "h": 0.48
+      }
+    },
+    "backrestSeatingPlane": {
+      "position": {
+        "x": 0,
+        "y": 0.15,
+        "h": 0.72
+      },
+      "normal": {
+        "x": 0,
+        "y": -1,
+        "h": 0
+      }
+    },
+    "bearerContactPlane": {
+      "heightM": 0.43
+    },
+    "note": "Descriptive reference anchors, not runtime sockets, supports or seating interactions."
+  },
+  "checks": [
+    {
+      "id": "native-dimensions",
+      "kind": "measurement",
+      "criteria": "Actual native 1 x 0.5 x 0.88 m, twelve major IDs, scale 1 and ground-centre origin"
+    },
+    {
+      "id": "construction",
+      "kind": "measurement",
+      "criteria": "Six seat/bearer contacts at h .43; four back-board/rear-post contacts at y .19, with boards toward negative Y"
+    },
+    {
+      "id": "skin",
+      "kind": "visual",
+      "criteria": "Dedicated board/post/rail/end-grain regions, coherent honey/walnut palettes, broad readable strokes, painted pins/grain/wear; inspect neutral close and game-distance views"
+    },
+    {
+      "id": "standing-reference",
+      "kind": "measurement-and-eye",
+      "criteria": "Actual goat 1.64951753616333 m beside bench on same ground, front/side, rulers; no actor resize"
+    },
+    {
+      "id": "seated-reference",
+      "kind": "partial-reference",
+      "criteria": "Fixed authored goat pose with unchanged limb lengths, hip .57, knee .4626225, grounded soles; inspect cloth and visible surfaces as well as joints",
+      "limit": "Walking skin overlaps the seat; surface-fit/sitting clearance is unresolved. Not an established bench defect or a seating pass."
+    },
+    {
+      "id": "negative-controls",
+      "kind": "measurement-and-eye",
+      "criteria": "Same actor pose and camera with seat slats +.18 m or reversed back; respective six/four construction checks must fail"
+    },
+    {
+      "id": "borrowed-ownership",
+      "kind": "lifecycle",
+      "criteria": "Restore borrowed root/bone transforms and visibility, preserve provider state/resources; dispose fixture-owned visuals and host paint separately"
+    }
+  ],
+  "notApplicableChecks": [
+    "held weapon grip/articulation",
+    "sitting interaction/collider/support behavior"
+  ],
+  "styleReferences": [
+    {
+      "path": "docs/reviews/reusable-bench/art-correction/before-after.png",
+      "acceptedArtCommit": "f8d907c689044df51e99065779838f7b43581b49"
+    },
+    {
+      "path": "docs/reviews/fantasy-equipment/art/painted-v2/round-wood-shield-close.png",
+      "acceptedArtCommit": "700bc3e93de495400bb74a6b3b7618b1426fb1f3"
+    }
+  ],
+  "sources": [
+    {
+      "path": "packages/bench-assets/definition.js",
+      "bytes": 1928,
+      "sha256": "16488fc3443284cab18ac78cf849049986dd76a44fd3e7364c616a59bcb5ca80",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    {
+      "path": "packages/bench-assets/three.js",
+      "bytes": 4214,
+      "sha256": "3c7647fa7b9844050a9ff695c6e0285be1b16d8d7a49ef7994debdd4457a2035",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    {
+      "path": "packages/bench-assets/paint-layout.js",
+      "bytes": 2403,
+      "sha256": "54363c4afc7f8e5374bbe87c6b6caaaaf907cd5d0832b91833a66090cdcbd7f8",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    {
+      "path": "assets/benches/painted-v1/bench-atlas.png",
+      "bytes": 1599049,
+      "sha256": "3571c3cea8126579ba0e079f4aa076f9572355991fbe7244c831c075a876adbe",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    {
+      "path": "packages/bench-assets/source.json",
+      "bytes": 4598,
+      "sha256": "183a68cf3bf3efaecdcb5186b6eb9d1c46798650535f39a8fd3eb69149906345",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    }
+  ],
+  "evidence": {
+    "standing": "docs/reviews/art-authoring-references/previews/standing.png",
+    "seated": "docs/reviews/art-authoring-references/previews/seated.png",
+    "negative": "docs/reviews/art-authoring-references/previews/negative.png",
+    "style": "docs/reviews/art-authoring-references/previews/style.png",
+    "gameDistance": "docs/reviews/art-authoring-references/previews/game.png",
+    "results": "docs/reviews/art-authoring-references/check-results.json"
+  },
+  "limits": [
+    "goat normal outfit and one authored review pose only",
+    "no donkey/human/other-species claim",
+    "no sitting role, physics, contact-force, navmesh or universal ergonomics",
+    "native working-floor placement and original visual-only behavior remain authoritative"
+  ]
+}

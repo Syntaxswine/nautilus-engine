@@ -1,0 +1,26 @@
+import {AUTHORING_CONTENT} from './content.js';
+import {ESTABLISHED_WORKFLOWS} from './workflows.js';
+import {openEstablishedWorkflow,workflowReference,workflowReferences} from './knowledge.js';
+import {AUTHORING_PROFILES} from './discovery.js';
+import {plain,fields,text,id,integer,digest,copy,insist,freeze} from './data.js';
+const bounded=(a,path,max=64)=>{insist(Array.isArray(a)&&a.length<=max,'AUTHORING_REGISTRY',path,'Use a bounded registry list.');return a;};
+function common(value,kind){const v=plain(value);id(v.id,'/'+kind+'/id');integer(v.version,'/'+kind+'/version');text(v.label,'/'+kind+'/label',160);insist(Object.hasOwn(AUTHORING_PROFILES,v.profile),'AUTHORING_PROFILE','/'+kind+'/profile','Use one of the two supported authoring profiles.');return v;}
+export function createAuthoringRegistry(content=AUTHORING_CONTENT){
+ const c=plain(content);fields(c,['version','templates','checkProfiles','references','workflows']);integer(c.version,'/version');
+ const templates=bounded(c.templates,'/templates').map(v=>{const t=common(v,'template');fields(t,['id','version','label','profile','checkProfile','reference','constraints','limits'],['workflowIds','source']);fields(t.checkProfile,['id','version']);fields(t.reference,['id','version']);for(const ref of[t.checkProfile,t.reference]){id(ref.id,'/template/ref/id');integer(ref.version,'/template/ref/version');}bounded(t.limits,'/template/limits');for(const limit of t.limits)text(limit,'/template/limits',1000);fields(t.constraints,[],['bodyModels','allowedDecisions']);for(const key of Object.keys(t.constraints))for(const item of bounded(t.constraints[key],'/template/constraints/'+key,8))id(item,'/template/constraints/'+key);if(t.workflowIds!==undefined)for(const key of bounded(t.workflowIds,'/template/workflowIds',16))id(key,'/template/workflowIds');return t;});
+ const checkProfiles=bounded(c.checkProfiles,'/checkProfiles').map(v=>{const p=common(v,'check-profile');fields(p,['id','version','label','profile','checks'],['source']);bounded(p.checks,'/checks',32);for(const check of p.checks){fields(check,['id','kind','capability','label']);id(check.id,'/checks/id');text(check.label,'/checks/label',500);insist(['machine','provider','review'].includes(check.kind),'AUTHORING_CHECK_KIND','/checks/kind','Choose machine/provider/review.');id(check.capability,'/checks/capability');}return p;});
+ const references=bounded(c.references,'/references').map(v=>{const r=common(v,'reference');fields(r,['id','version','label','profile','bodyModels','limits'],['source','pose','criteria','fixtures']);bounded(r.bodyModels,'/reference/bodyModels',4);for(const model of r.bodyModels)insist(['goat','donkey'].includes(model),'AUTHORING_BODY','/reference/bodyModels','Use a real supported native player model.');bounded(r.limits,'/reference/limits');return r;});
+ const workflows=[...ESTABLISHED_WORKFLOWS,...bounded(c.workflows,'/workflows')].map(openEstablishedWorkflow);
+ const unique=(rows,versionKey)=>{const seen=new Set();for(const r of rows){const key=r.id+'@'+r[versionKey];insist(!seen.has(key),'AUTHORING_REGISTRY_DUPLICATE','','Registry identities and versions must be unique: '+key);seen.add(key);}};for(const rows of[templates,checkProfiles,references])unique(rows,'version');unique(workflows,'revision');
+ for(const t of templates)for(const [rows,ref]of[[checkProfiles,t.checkProfile],[references,t.reference]])insist(rows.some(v=>v.id===ref.id&&v.version===ref.version&&v.profile===t.profile),'AUTHORING_REGISTRY_REFERENCE','/templates/'+t.id,'Template check/reference must exist in its exact profile.');
+ const data={version:c.version,templates,checkProfiles,references,workflows};const signature=digest(data);return freeze({...copy(data),digest:signature});
+}
+export const registryReference=value=>({id:value.id,version:value.version,digest:digest(value)});
+export function resolveRegistryReference(registry,kind,ref){
+ fields(ref,['id','version','digest']);const value=registry[kind]?.find(v=>v.id===ref.id&&v.version===ref.version);insist(value,'AUTHORING_KNOWLEDGE_MISSING','/'+kind,'The selected '+kind+' entry is missing: '+ref.id);insist(ref.digest===digest(value),'AUTHORING_KNOWLEDGE_STALE','/'+kind,'Relevant template/check/reference content changed. Inspect and select its current version.');return copy(value);
+}
+export function authoringTemplates(registry,profile){return copy(registry.templates.filter(t=>!profile||t.profile===profile).map(t=>({...t,ref:registryReference(t)})));}
+export function authoringWorkflows(registry,options={}){
+ const o=plain(options);fields(o,[],['assetKey','profile','query']);const{assetKey,profile,query=''}=o;text(query,'/query',200,{empty:true});if(assetKey!==undefined)id(assetKey,'/assetKey');if(profile!==undefined)insist(Object.hasOwn(AUTHORING_PROFILES,profile),'AUTHORING_PROFILE','/profile','Choose a supported profile.');
+ const q=query.toLocaleLowerCase();return copy(registry.workflows.filter(w=>(!q||[w.title,w.purpose,...w.applicability].some(v=>v.toLocaleLowerCase().includes(q)))&&(!assetKey&&!profile||w.links?.assets?.includes(assetKey)||w.links?.profiles?.includes(profile)||w.applicability.includes(profile))).map(w=>({...w,ref:workflowReference(w),referenceIssues:workflowReferences(w,registry)})));
+}

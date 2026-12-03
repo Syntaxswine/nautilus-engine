@@ -1,0 +1,486 @@
+{
+  "contentKind": "artist-template-reference",
+  "contentVersion": 1,
+  "status": "local-review-candidate; shared authoring adapter/registration is Coder-owned",
+  "base": "364cc8bd90d6eb96bd71e69491311fef3cb4886b",
+  "referenceActor": {
+    "id": "goat",
+    "contract": "nautilus-native-actors",
+    "contractVersion": 1,
+    "profile": "native-mammal-walk-v1",
+    "roles": [
+      "idle",
+      "walk"
+    ],
+    "nativeScale": 1,
+    "nativeHeightM": 1.64951753616333,
+    "origin": "original native ground origin; neutral forward +X in Three",
+    "data": {
+      "path": "vendor/aft/781246a668c723d5a4c5463e70534cc04b6a5641/dist/tactics/goat-10k-data.json",
+      "bytes": 410861,
+      "sha256": "71d31781159f782447cacd8c133d094408b9d13d1b6f35ac31af5ac8cd452b81",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    "paint": {
+      "path": "vendor/aft/781246a668c723d5a4c5463e70534cc04b6a5641/dist/assets/characters/lowpoly-proof/goat-worker-model-paint-v1.png",
+      "bytes": 1622867,
+      "sha256": "50e63428f990f31cdb2f6df0bee6a9ccb678860bf12dbc95a3fd6e87db73afea",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    "provider": {
+      "path": "packages/native-actors/three.js",
+      "bytes": 4490,
+      "sha256": "3d3bb2e7401ef924458521bb4f385a8378400e3d2c87e221eeba1f8f80a5de6e",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    "factory": {
+      "path": "vendor/aft/781246a668c723d5a4c5463e70534cc04b6a5641/dist/tactics/goat-worker.js",
+      "bytes": 818,
+      "sha256": "a66d29db4b734bb7c65014ed7bf4411792e06807e36953549f3417951356eb19",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    "rigSource": {
+      "path": "vendor/aft/781246a668c723d5a4c5463e70534cc04b6a5641/dist/tactics/horse-light-model.js",
+      "bytes": 25286,
+      "sha256": "9306a065aed75f3408fd1d5799164241fcfe9add59a6d1dad2568a615e469baa",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    }
+  },
+  "comparisonInput": "docs/art/reference-profiles/comparison-scenes.json",
+  "fixture": "tools/art-authoring-references/viewer.html",
+  "knowledge": "docs/art/painterly-production-notes.md",
+  "contributionTemplate": "docs/art/templates/artist-reference-contribution.md",
+  "id": "nautilus:art-reference:held-sword-shield",
+  "label": "Painted held sword and round wood shield",
+  "applicability": {
+    "role": "held-equipment",
+    "use": [
+      "native grip/silhouette/skin comparison on the accepted goat",
+      "new held art preserving explicit main/off grasp transforms"
+    ],
+    "exclude": [
+      "seating checklist",
+      "new combat mechanics, balance or hit detection",
+      "assuming all species share native hand reach"
+    ]
+  },
+  "assets": [
+    {
+      "id": "sword",
+      "artVersion": 1,
+      "units": "metres",
+      "nativeScale": 1,
+      "axes": {
+        "up": "+Y",
+        "right": "+X",
+        "front": "+Z",
+        "projectileForward": null,
+        "longWeapon": "+Y"
+      },
+      "origin": "Main grasp point at [0,0,0]. Shield face is in +Z; grasp is behind it.",
+      "bounds": {
+        "min": [
+          -0.153,
+          -0.165,
+          -0.036140147619215836
+        ],
+        "max": [
+          0.153,
+          1.02,
+          0.036140147619215836
+        ]
+      },
+      "grip": {
+        "main": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "socket": "grip.main",
+          "moves": false
+        },
+        "off": null
+      },
+      "sockets": [
+        {
+          "id": "grip.main",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "grasp"
+        },
+        {
+          "id": "edge",
+          "position": [
+            0.037,
+            0.61,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "descriptive-part-marker"
+        },
+        {
+          "id": "tip",
+          "position": [
+            0,
+            1.02,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "descriptive-part-marker"
+        }
+      ],
+      "semanticParts": [
+        "blade",
+        "fuller",
+        "guard",
+        "grip",
+        "pommel"
+      ],
+      "finishes": [
+        "standard"
+      ],
+      "articulation": {
+        "fields": {},
+        "defaults": {},
+        "patch": false,
+        "combinations": "Only an empty object is supported."
+      },
+      "resources": {
+        "textures": 1,
+        "textureSize": [
+          512,
+          512
+        ],
+        "textureBytes": 1048576,
+        "gpuTextureBytesWithMipmaps": 1398100,
+        "asynchronousLoads": 0,
+        "triangles": 300,
+        "meshBatches": 4,
+        "materials": 4,
+        "byFinish": {
+          "standard": {
+            "triangles": 300,
+            "meshBatches": 4,
+            "materials": 4
+          }
+        }
+      }
+    },
+    {
+      "id": "round-wood-shield",
+      "artVersion": 1,
+      "units": "metres",
+      "nativeScale": 1,
+      "axes": {
+        "up": "+Y",
+        "right": "+X",
+        "front": "+Z",
+        "projectileForward": null,
+        "longWeapon": "+Y"
+      },
+      "origin": "Main grasp point at [0,0,0]. Shield face is in +Z; grasp is behind it.",
+      "bounds": {
+        "min": [
+          -0.35200000000000004,
+          -0.35200000000000004,
+          -0.017
+        ],
+        "max": [
+          0.35200000000000004,
+          0.35200000000000004,
+          0.1926
+        ]
+      },
+      "grip": {
+        "main": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "socket": "grip.main",
+          "moves": false
+        },
+        "off": {
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "socket": "grip.off",
+          "moves": false
+        }
+      },
+      "sockets": [
+        {
+          "id": "grip.main",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "grasp"
+        },
+        {
+          "id": "grip.off",
+          "position": [
+            0,
+            0,
+            0
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "grasp"
+        },
+        {
+          "id": "face",
+          "position": [
+            0,
+            0,
+            0.19
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "descriptive-part-marker"
+        },
+        {
+          "id": "back",
+          "position": [
+            0,
+            0,
+            -0.045
+          ],
+          "quaternion": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "role": "descriptive-part-marker"
+        }
+      ],
+      "semanticParts": [
+        "planks",
+        "rim",
+        "boss",
+        "rivets",
+        "back-braces",
+        "grip"
+      ],
+      "finishes": [
+        "standard",
+        "teal"
+      ],
+      "articulation": {
+        "fields": {},
+        "defaults": {},
+        "patch": false,
+        "combinations": "Only an empty object is supported."
+      },
+      "resources": {
+        "textures": 1,
+        "textureSize": [
+          512,
+          512
+        ],
+        "textureBytes": 1048576,
+        "gpuTextureBytesWithMipmaps": 1398100,
+        "asynchronousLoads": 0,
+        "triangles": 1324,
+        "meshBatches": 3,
+        "materials": 3,
+        "byFinish": {
+          "standard": {
+            "triangles": 1324,
+            "meshBatches": 3,
+            "materials": 3
+          },
+          "teal": {
+            "triangles": 1324,
+            "meshBatches": 3,
+            "materials": 3
+          }
+        }
+      }
+    }
+  ],
+  "configurationLimits": {
+    "loadout": {
+      "main": "sword",
+      "off": "round-wood-shield"
+    },
+    "testedFinish": "standard",
+    "allowedArticulation": {
+      "sword": {},
+      "round-wood-shield": {}
+    },
+    "unsupported": "Nonempty draw/loaded patches reject for these rigid examples; bow/crossbow require their own supported ranged profile",
+    "headingDeg": 0,
+    "phase": "idle",
+    "guard": true,
+    "nativeScaleOnly": true,
+    "noActionAuthority": true
+  },
+  "semanticAnchors": {
+    "frame": "art Three X/Y/Z; +Y up, +Z shield face, +Y sword length",
+    "nativePalmOffset": [
+      0.008,
+      -0.025,
+      0
+    ],
+    "mainHand": "hand1",
+    "offHand": "hand-1",
+    "attachment": "Use each model actual grip.main socket and its world quaternion. Shield grip.off is a coincident semantic alias, not a second hand requirement.",
+    "note": "Socket markers do not grant reach, a hit, damage or resource costs."
+  },
+  "checks": [
+    {
+      "id": "native-art",
+      "kind": "measurement",
+      "criteria": "Actual bounds/resources, scale 1, stable canonical IDs and main/off grip metadata"
+    },
+    {
+      "id": "grip",
+      "kind": "measurement-and-eye",
+      "criteria": "Actual native palm-to-grip distance <= .012 m in the accepted adapter, inspect front and side; retain bones/scale and front direction"
+    },
+    {
+      "id": "articulation",
+      "kind": "capability",
+      "criteria": "Only {} is supported for these two rigid examples; reject unsupported options rather than inventing draw/load behavior"
+    },
+    {
+      "id": "paint",
+      "kind": "visual",
+      "criteria": "Forged edge planes, wraps, wood grain, pins and fittings carried by deliberate UV skins; geometry preserves blade/guard/shield/boss silhouettes and functional depth"
+    },
+    {
+      "id": "clearance",
+      "kind": "reference-only",
+      "criteria": "Show complete held bounds beside actual player; idle sword reaches approximately h 2.05 m in this pose, so body height alone cannot establish room/head clearance"
+    },
+    {
+      "id": "ownership",
+      "kind": "lifecycle",
+      "criteria": "Host supplies the existing Three namespace; item owns geometry/material/paint; actor adapter owns attachments; retired fixture returns resources and restores borrowed state"
+    }
+  ],
+  "notApplicableChecks": [
+    "seat height",
+    "seat/bearer joinery",
+    "seated skin/hip/knee checks",
+    "sitting/support/collision behavior"
+  ],
+  "styleReferences": [
+    {
+      "path": "docs/reviews/fantasy-equipment/art/painted-v2/sword-close.png",
+      "acceptedArtCommit": "700bc3e93de495400bb74a6b3b7618b1426fb1f3"
+    },
+    {
+      "path": "docs/reviews/fantasy-equipment/art/painted-v2/round-wood-shield-close.png",
+      "acceptedArtCommit": "700bc3e93de495400bb74a6b3b7618b1426fb1f3"
+    }
+  ],
+  "sources": [
+    {
+      "path": "packages/fantasy-equipment-art/catalogue.js",
+      "bytes": 3745,
+      "sha256": "f70769728690a7d33960ef770902a02f94fe83958a8655beeb3cf0f39856f921",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    {
+      "path": "packages/fantasy-equipment-art/three.js",
+      "bytes": 5472,
+      "sha256": "70c4eb51377dea02fe2277c49ca9b3948e87e33368feca3304a752a284d24e55",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    {
+      "path": "packages/fantasy-equipment-art/paint-data.js",
+      "bytes": 3459139,
+      "sha256": "7cae5997bef5d52c53be3dcb4912d287ee1159fc98083743a8d6301eb373efd5",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    {
+      "path": "packages/native-actors/melee-three.js",
+      "bytes": 1019,
+      "sha256": "239a0b39e152cdbd2817c482ebbbd1dcacc626039f7ffcfbbb32025c710a26df",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    {
+      "path": "packages/native-actors/melee-pose.js",
+      "bytes": 8492,
+      "sha256": "520b05e67a7fe1d58888cac92e78e28e999a9f10f748e80a2b0b9c7ef6488a41",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    },
+    {
+      "path": "assets/fantasy-equipment/painted-v2/provenance.json",
+      "bytes": 18647,
+      "sha256": "95a9e6a8d564bcf59342d1ebf0a0fe0c8704f52743b8f7384f1f8c8d0ea3e0f4",
+      "commit": "364cc8bd90d6eb96bd71e69491311fef3cb4886b"
+    }
+  ],
+  "evidence": {
+    "held": "docs/reviews/art-authoring-references/previews/equipment.png",
+    "style": "docs/reviews/art-authoring-references/previews/style.png",
+    "gameDistance": "docs/reviews/art-authoring-references/previews/game.png",
+    "results": "docs/reviews/art-authoring-references/check-results.json"
+  },
+  "limits": [
+    "normal goat, one idle/guard presentation; not other species/actions/equipment",
+    "appearance/grips only; combat/rules stay with consumer",
+    "seated criteria explicitly inapplicable",
+    "no room-ceiling/collider test in this open reference yard"
+  ]
+}
