@@ -1,4 +1,4 @@
-# Nautilus Engine
+# Nautilus Toolkit
 
 Nautilus is the shared foundation for Animal Factory Tactics 3D, Farmyard Commando and Tinderbox. The first milestone is map authoring. Farmyard supplies the UI direction; AFT supplies the map editor, portable map/block formats and procedural generation architecture.
 
