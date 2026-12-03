@@ -38,7 +38,7 @@ export interface EquipmentSlot {asset:AssetReference;finish:FantasyEquipmentFini
 export interface EquipmentConfiguration {main:EquipmentSlot|null;off:EquipmentSlot|null;articulation:{draw:number;loaded:boolean};pose:{phase:'idle'|'windup'|'impact'|'recovery';progress:number;mode:'slash'|'thrust'|'heavy-blunt';guard:boolean;headingDeg:number}}
 export interface AuthoringRecipe {profile:{id:ProfileID;version:1};asset:AssetReference;decision:Decision;template:VersionReference;checkProfile:VersionReference;reference:VersionReference;referenceNotices:string[];body:AssetReference;configuration:BenchConfiguration|EquipmentConfiguration;workflows:WorkflowReference[]}
 export interface AuthoringProject {kind:'nautilus-asset-authoring-project';version:1;id:string;name:string;recipe:AuthoringRecipe;world:NativeWorld|null;drafts:WorkflowDraft[]}
-export interface CreateProjectOptions {id?:string;name?:string;assetKey:string;profileId?:ProfileID;templateId?:string;world?:NativeWorld|null;configuration?:BenchConfiguration|EquipmentConfiguration;decision?:Decision;bodyKey?:`native:${NativeModel}`}
+export interface CreateProjectOptions {id?:string;name?:string;assetKey:string;profileId?:ProfileID;templateId?:string;templateVersion?:number;world?:NativeWorld|null;configuration?:BenchConfiguration|EquipmentConfiguration;decision?:Decision;bodyKey?:`native:${NativeModel}`}
 /** Runtime refuses missing/stale content and unsupported slot/pose combinations. */
 export function createAuthoringProject(options:CreateProjectOptions,registry:AuthoringRegistry):AuthoringProject;
 export function openAuthoringProject(input:unknown,registry:AuthoringRegistry):AuthoringProject;

@@ -4,7 +4,7 @@ import {readFile} from 'node:fs/promises';
 
 // Exercise the real controller with explicit DOM/renderer doubles, never WebGL.
 const source = (await readFile(new URL('../apps/editor/assets.js', import.meta.url), 'utf8'))
-  .replace(/^import .*;\r?\n/gm, '').replace('export function installAssetLibrary', 'function installAssetLibrary');
+  .replace(/^import .*;\r?\n/gm, '').replaceAll('import.meta.url',JSON.stringify(new URL('../apps/editor/assets.js',import.meta.url).href)).replace('export function installAssetLibrary', 'function installAssetLibrary');
 const loadController = new Function('dependencies', `const {editorAssets,findAssets,ASSET_CATEGORIES,assetPreview,InspectionScene,T,DIMENSIONS,document,window,ResizeObserver,MutationObserver,requestAnimationFrame,cancelAnimationFrame,Option,Event,getComputedStyle}=dependencies;${source};return installAssetLibrary;`);
 const turn = () => new Promise(resolve => setImmediate(resolve));
 const deferred = () => {let resolve;const promise = new Promise(done => {resolve=done;});return {promise,resolve};};

@@ -2,6 +2,7 @@ import test from'node:test';import assert from'node:assert/strict';
 import{createWorld}from'../packages/world-core/index.js';
 import{lookupAuthoringAssets,authoringAsset,assetReference,createAuthoringRegistry,createAuthoringProject,openAuthoringProject,serializeAuthoringProject,createAuthoringSession,authoringCandidate,checkAuthoringProject,createWorkflowDraft,validateWorkflowDraft,workflowContribution,openWorkflowContribution,openWorkflowDraft}from'../packages/asset-authoring/index.js';
 import{testRegistry}from'./fixtures/asset-authoring/registry.mjs';
+import{AUTHORING_CONTENT}from'../packages/asset-authoring/content.js';
 const registry=testRegistry(),world=()=>createWorld({id:'workflow-yard',name:'Complete source yard',widthM:16,depthM:16,floorCount:2,storyHeightM:2.12,groundHeightM:0,heightM:5,minHeightM:-.12});
 const bench=()=>createAuthoringProject({assetKey:'shared:nautilus:wooden-bench:honey',world:world()},registry),equipment=(id='sword')=>createAuthoringProject({assetKey:'equipment:'+id},registry);
 test('federated public lookup keeps true profiles/routes, native scale and mesh/footprint distinctions',()=>{
@@ -55,4 +56,10 @@ test('reentrant change observers are bounded and a nested replacement retires or
  const p=equipment();let s,nested,notified=0,acquired=0,retired=0;
  s=createAuthoringSession({project:p,registry,onChange(){notified++;if(notified===1)nested=s.dispatch({type:'preview',project:p});},prepare(){acquired++;return{dispose(){retired++;}};}});
  const outer=await s.dispatch({type:'preview',project:p});assert.equal(outer.code,'AUTHORING_CANCELLED');const inner=await nested;assert(inner.ok);assert.equal(acquired,1);assert((await s.dispatch({type:'commit',token:inner.token})).ok);await s.dispose();assert.equal(retired,1);assert(notified<8);
+});
+test('coexisting template versions can be selected explicitly while old project references keep their exact content',()=>{
+ const content=structuredClone(AUTHORING_CONTENT),old=createAuthoringProject({assetKey:'equipment:sword'},createAuthoringRegistry(content)),template=structuredClone(content.templates.find(t=>t.profile==='held-equipment-v1'));template.version=2;template.label+=' revised reference';content.templates.push(template);const registry=createAuthoringRegistry(content),selected=createAuthoringProject({assetKey:'equipment:sword',templateId:template.id,templateVersion:2},registry);assert.equal(selected.recipe.template.version,2);assert.equal(selected.recipe.reference.version,1);assert.deepEqual(openAuthoringProject(old,registry).recipe,old.recipe);assert.throws(()=>createAuthoringProject({assetKey:'equipment:sword',templateId:template.id,templateVersion:3},registry),e=>e.code==='AUTHORING_TEMPLATE_MISSING');
+});
+test('unsupported top-level authoring edits and accessor options refuse without evaluating or silently dropping them',()=>{
+ assert.throws(()=>createAuthoringProject({assetKey:'equipment:sword',scale:2},registry),e=>e.code==='AUTHORING_FIELDS');let calls=0;const o={};Object.defineProperty(o,'assetKey',{enumerable:true,get(){calls++;return'equipment:sword';}});assert.throws(()=>createAuthoringProject(o,registry),e=>e.code==='AUTHORING_ACCESSOR');assert.equal(calls,0);
 });
