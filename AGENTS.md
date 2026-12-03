@@ -6,6 +6,26 @@ For every material difference between donor designs, follow `docs/design-evaluat
 
 Weekly integrations follow `docs/weekly-scouting.md`. The weekly role is to investigate, flag useful additions, compare them under the three design criteria and hand a concrete report to **Architect, Nautilus Engine**. The architect prioritizes accepted work, subdivides it among the appropriate existing coder, artist and UI helpers, and owns review/integration. Weekly scouting changes only its own reports/documentation; it does not implement imports, change runtime/pins, edit other worktrees, merge main or publish. Avoid duplicate handoffs and keep unchanged weeks quiet.
 
+## Builder ownership and finished-work review
+
+- Give each assignment one accountable builder, a bounded outcome, clear interfaces/file ownership and acceptance criteria. Share the relevant starting commit and concise context.
+- Trust builders to choose implementation details, debug and run focused checks independently. Invite clarification or feedback whenever needed. Raise shared-interface conflicts and blockers early; continue independent work while awaiting an answer. Routine choices within scope need no additional approval.
+- The architect resolves shared decisions and reviews a finished commit or concrete deliverable with its change summary, evidence and remaining limits. Assess behavior and integration; accept sound approaches even when another implementation would also work.
+- Return specific defects with reproducible evidence and the expected result, leaving the correction to the builder. Further rounds address concrete failures or material unresolved risks; optional improvements remain follow-up work.
+- Keep assignments and reports compact, parallelize clearly independent work, and avoid duplicate investigation or verification of unchanged work. Prove a narrow complete workflow early. Required delivery checks and source/provenance rules below still apply.
+
+### One-month trial: review and revision option
+
+The user-directed trial began **2026-11-03** and was reviewed at the next active session on its due date, **2026-12-03**. **Decision: retain the agreement.** This section records the agreement already present in the user's project instructions; it had not yet been carried into the current main-branch file.
+
+Independent builders delivered the native-paint, equipment, bench and asset-workflow checkpoints. Finished-work review exposed concrete hand-use, construction, disposal and installed-manifest defects that were corrected within the responsible builder's scope. The earlier bench style/backrest miss also shows that technical transport checks cannot replace art review. Those corrections cost additional work; completed delivery and green checks do not erase that rework. Shared questions about native references and provider boundaries were handled explicitly rather than granting extra runtime authority.
+
+Keep the existing emphasis on focused checks, concise handoffs and reuse of evidence for unchanged inputs. Available evidence does not support reliable per-agent usage figures or measured clarification delays, so no numerical efficiency claim is made. The user's concern about conversation-wide usage remains a reason to avoid repeated investigation and unnecessary review loops.
+
+Keep this policy change in its own commit. It may later be revised or reverted independently, preserving the self-directed-time policy, unrelated work and subsequent branding changes. Reconsider it during ordinary project work if outcomes or available usage evidence warrant a change; this decision creates no background review job.
+
+## Integration and delivery
+
 Treat all three donor repositories and worker checkouts as read-only. Read `docs/architecture.md` and `upstream.json`. Never import uncommitted files or a moving worker branch. Use full reviewed commits, preserve source hashes and notices, and keep original upstream bytes in `vendor/` distinct from Nautilus adapters. The importer reads Git objects; it must not change donor worktrees. New imports need a deliberate pin, dependency closure, meaningful checks and visual review.
 
 `packages/map-core` and `packages/rules-core` must load in Node without DOM, storage or a renderer. Read `docs/rules.md` and its source review before changing character, skill or combat rules. Preserve explicit roll profiles, saved random streams, transactional costs and the distinction between a roll and a confirmed impact. Portable character loads must not normalize damage or refill resources. Keep cast, content, turns, clocks, inventory and world geometry behind consumer adapters.
