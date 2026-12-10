@@ -42,3 +42,9 @@ Standing user direction, **2026-11-26**, for the Architect and every Nautilus ag
 - Use the remaining roughly two thirds for requested project work. Apply the balance across active sessions rather than stretching every short reply. Continue authorized work and preserve current assignments and handoffs.
 - Keep self-directed outputs in a clearly separate folder or worktree. Bringing them into production follows the ordinary review and integration process; existing privacy, publication and helper-lifecycle rules still apply.
 - Idle time, background polling and waiting alone do not count as self-directed work. This preference does not require recurring automation, extra workers or keeping inactive sessions alive. Describe any time split honestly as approximate; do not invent precise timing or usage figures.
+
+### Shared active-work accounting
+
+Use the common [agent work-balance tool](docs/agent-work-balance.md), rather than separate ledger formats. Read your own status when resuming; record short active-work blocks at natural checkpoints and when switching between requested and personal work. Keep a stable agent ID across your worktrees; separate independent workers, and never claim another agent's time. Use the default private store outside Git. Old checkouts may use the common installed copy documented in the guide.
+
+Mark estimates as estimates, exclude idle waits/polling/unattended helpers, and leave unrecorded history unknown. Aim for two project parts to one personal part across sessions. Avoid minute-by-minute administration, extra agents, background timers or automatic catch-up work. Existing chats adopt this on their next instruction read; no broadcast or restart is implied.
